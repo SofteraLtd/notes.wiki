@@ -41,6 +41,12 @@
 ## TAGS
 * Every resource in AWS has a tag, helps with billing to itemize the cost of each and every resource, business unit chargebacks, automation/scripting purposes etc
 
+## NAT Instance 
+* created in DMZ (public subnet) and used purely to provide internet access to the private subnet instances (DB, App servers)
+* NAT gateway is a managed service, much easier to setup and has built-in HA
+* Routing tables are configured to configure who in VPC can access the NAT GW/instance, and its the binding to the subnet.
+
+
 ## NAT Bottlenecks
 * NAT instance is a bridge between pvt and public networks. In case a bottleneck, use NAT gateway instead of an instance (recommended)
 * Another strategy is to scale up the NAT instance (increase instance size) or can also use enhanced networking
