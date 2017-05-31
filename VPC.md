@@ -42,6 +42,7 @@
 * Every resource in AWS has a tag, helps with billing to itemize the cost of each and every resource, business unit chargebacks, automation/scripting purposes etc
 
 ## NAT Bottlenecks
-* NAT instance is a bridge between pvt and public networks. In case a bottleneck, use NAT gateway instead of an instance.
+* NAT instance is a bridge between pvt and public networks. In case a bottleneck, use NAT gateway instead of an instance (recommended)
 * Another strategy is to scale up the NAT instance (increase instance size) or can also use enhanced networking
 * Scale out: add NATs / subnets and distribute workloads
+* HA for NAT is possible i.e. failover to another NAT is supported
