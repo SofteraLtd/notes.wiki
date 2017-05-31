@@ -20,3 +20,20 @@
 * security groups
 * vpn
 
+# Characteristics
+* AWS reserves 5 IP addresses per subnet (first 4 and last 1) for gateways etc
+* 3 types of subnets - private, public or vpn
+* subnets cannot span AZs
+* single region multiple AZs
+* VPC span multiple AZs
+* CIDR block can be anywhere between 16 - 28
+* can select IP prefix
+
+# Security
+* security groups apply at resource level
+* resource level traffic firewall (instance, elb, etc)
+* ingress and egress
+* stateful: return traffic allowed
+* acl provide source and protocol filtering
+* acls are subnet level traffic firewall (separate inbound and outbound rule set)
+* statless: traffic is strictly filtered
