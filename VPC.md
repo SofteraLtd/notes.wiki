@@ -37,3 +37,6 @@
 * acl provide source and protocol filtering
 * acls are subnet level traffic firewall (separate inbound and outbound rule set)
 * statless: traffic is strictly filtered
+
+## TAGS
+* Every resource in AWS has a tag, helps with billing to itemize the cost of each and every resource, business unit chargebacks, automation/scripting purposes etc
