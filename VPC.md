@@ -6,6 +6,7 @@
 * enable hybrid cloud - site-to-site vpn
 * public cloud is multi-tenant. For isolation i.e. single tenant dedicated server hardware is possible with vpc
 * vpc cost is zero. vpn cost is somewhat
+* vpc is region wide - region has multiple 2 or more availability zones
 
 # Elements
 * one or multiple subnets
