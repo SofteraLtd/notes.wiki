@@ -10,14 +10,14 @@
 * On a Linux instance the public key is stored in **~/.ssh/authorized_keys** dir. On Windows a random password for local admin account is generated and encrypted using public key. This is decrypted using private key to login via the RDP.
 * Control traffic in an  out of your instances using **virtual firewalls** called ** security groups**. Security groups allows controlling traffic based on **port**, **protocol** and **source/destination** (Source for incoming and Destination for outgoing traffic rules). Both controls the other end of the communication.
 * Source and destination can be defined as a **CIDR block** or **another security group**. The latter allows instances associated with the specified security group to access instances associated with this security group. This does not add rules from the source security group to this security group!
-* EC2 classic security group only control outgoing instance traffic whereas VPC security groups control both
+* **EC2 classic security** group only control outgoing instance traffic whereas VPC security groups control both
 * Every instance must have at least one SG but can have more which are aggregated at runtime. The default state is to deny ALL incoming traffic unless explicitly stated by the user.
 * By default, security groups allow all outbound traffic.
 * You can't change the outbound rules for an EC2-Classic security group.
-* Security group rules are always permissive; you can't create rules that deny access.
-* Security groups are stateful — if you send a request from your instance, the response traffic for that request is allowed to flow in regardless of inbound security group rules. For VPC security groups, this also means that responses to allowed inbound traffic are allowed to flow out, regardless of outbound rules. For more information, see [Connection Tracking](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html#security-group-connection-tracking).
-* You can add and remove rules at any time. Your changes are automatically applied to the instances associated with the security group after a short period.
-* Security groups are applied at the instance level, as opposed to traditional on-prem firewall that protects at the network perimeter level. In this instance an attacker would have t breach the SG repeatedly for each instance!
+* Security group rules are **always permissive**; you can't create rules that deny access.
+* Security groups are **stateful** — if you send a request from your instance, the response traffic for that request is allowed to flow in regardless of inbound security group rules. For VPC security groups, this also means that responses to allowed inbound traffic are allowed to flow out, regardless of outbound rules. For more information, see [Connection Tracking](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html#security-group-connection-tracking).
+* You can **add and remove rules at any time**. Your changes are automatically applied to the instances associated with the security group after a short period.
+* Security groups are **applied at the instance level**, as opposed to traditional on-prem firewall that protects at the network perimeter level. In this instance an attacker would have t breach the SG repeatedly for each instance!
 * **UserData** can take shell script (batch for Win) to inject launch specific tasks applied at the instance level, e.g. applying patches; enrolling in a Dir service; installing application software; etc
 * UserData is stored with the instance and it is **not encrypted** so it should not include sensitive info such as passwords or keys
 * **VM Import/Export** enables you to easily import Virtual Machines from existing environment as an Ec2 instance and export them back into your on-prem environment.
