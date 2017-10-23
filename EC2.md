@@ -20,7 +20,7 @@
 * Security groups are **applied at the instance level**, as opposed to traditional on-prem firewall that protects at the network perimeter level. In this instance an attacker would have to breach the SG repeatedly for each instance!
 * **UserData** can take shell script (batch for Win) to inject launch specific tasks applied at the instance level, e.g. applying patches; enrolling in a Dir service; installing application software; etc
 * UserData is stored with the instance and it is **not encrypted** so it should not include sensitive info such as passwords or keys
-* **VM Import/Export** enables you to easily import Virtual Machines from existing environment as an EC2 instance and export them back into your on-prem environment.
+* **VM Import/Export** enables you to import existing VMs to AWS EC2 instances or AMIs. EC2 instances that were imported through VM Import/Export can also be exported back to a virtual environment.
 * **Instance metadata** allows querying and configuring a running instance, available at: http://169.254.169.254/latest/meta-data
 * **Termination protection** is a safeguard against accidental errors, however, termination triggered from an OS shutdown command, or from an Auto Scaling group, or via a Spot instance termination from a change to spot price is **not be protected by this**.
 * **On-Demand** instances is the **most flexible pricing** option with no upfront commitment, and the customer has control over when the instance is launched an when it is terminated. It is also the **least cost effective** of the three models!
