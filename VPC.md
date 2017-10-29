@@ -49,12 +49,13 @@ c) Configure your network ACLs and security group rules to allow relevant traffi
 * there's a nominal charge for EIP allocated to account even when they are not associated with a resource
 
 ## ENIs
+* is a virtual network interface that you can attach to an instance in a VPC
 * Only available in VPCs only, have one public IP and multiple private IP addresses. One primary private IP (from multiple).
 * You can create a network interface, attach it to an instance, detach it from an instance, and attach it to another instance. A network interface's attributes follow it as it is attached or detached from an instance and reattached to another instance. When you move a network interface from one instance to another, network traffic is redirected to the new instance.
 * Each instance in your VPC has a default network interface (the primary network interface) that is assigned a private IPv4 address from the IPv4 address range of your VPC. You cannot detach a primary network interface from an instance. You can create and attach an additional network interface to any instance in your VPC. The number of network interfaces you can attach varies by instance type.
 * Assigning a second network interface to an instance via an ENI alows it to be dual-homes (have network presence in different subnets).
 
-##Legacy
+## Legacy 
 * logically isolated network in the AWS Cloud
 * can have further subnets within dedicated for Web, Public IP address/DMZ etc
 * all the flexibility of doing same as on-prem - just done virtually
