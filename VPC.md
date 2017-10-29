@@ -101,6 +101,7 @@ d) Specify one or more route tables to control the routing of traffic between yo
 * VPCs have a **default ACL** that is associated with every subnet and it **allows all inbound and outbound traffic**.
 * When you create a new ACL, the initial config is to deny all in and out traffic.
 * Overall every subnet **must be associated** with network ACL.
+* See use-case specific recommended ACLs: [here](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_Appendix_NACLs.html)
 ### Key diffs between ACL and SG
 * SG operates are instance level (first layer of defense) whereas ACL operates at the subnet level (second layer of defense)
 * SG supports allow rules only whereas **ACL supports both allow and deny rules**
