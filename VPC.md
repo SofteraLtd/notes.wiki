@@ -55,6 +55,62 @@ c) Configure your network ACLs and security group rules to allow relevant traffi
 * Each instance in your VPC has a default network interface (the primary network interface) that is assigned a private IPv4 address from the IPv4 address range of your VPC. You cannot detach a primary network interface from an instance. You can create and attach an additional network interface to any instance in your VPC. The number of network interfaces you can attach varies by instance type.
 * Assigning a second network interface to an instance via an ENI alows it to be dual-homes (have network presence in different subnets).
 
+## Endpoint
+* Enables a **private connection** between VPC and another AWS service such as S3, Dynamo DB w/o requiring access over the internet or through a NAT instance, VPN or Direct Connect.
+* An endpoint enables instances in your VPC to use their **private IP addresses to communicate with resources in other services**. Your instances do not require public IPv4 addresses, and you do not need an Internet gateway, a NAT device, or a virtual private gateway in your VPC
+* You use endpoint policies to control access to resources in other services. Traffic between your VPC and the AWS service does not leave the Amazon network.
+* Endpoints are virtual devices. They are horizontally scaled, redundant, and highly available VPC components that allow communication between instances in your VPC and AWS services without imposing availability risks or bandwidth constraints on your network traffic.
+* Can create multiple endpoints for a single service so you can use different route tables to enforce different access policies from different subnets to the same service.
+* To create a VPC: 
+a) Specify the VPC in which to create the endpoint
+b) the service to which you're connecting. A service is identified by a prefix list of the form com.amazonaws.<region>.<service>. 
+c) Attach an endpoint policy to your endpoint that allows access to some or all of the service to which you're connecting. 
+d) Specify one or more route tables to control the routing of traffic between your VPC and the other service. Subnets that use these route tables have access to the endpoint, and traffic from instances in these subnets to the service is then routed through the endpoint. The routing rule (Destination : Target) is made of: Service as destination and the Endpoint ID as the target.
+
+## Peering
+* A Peering connection is a networking connection between two VPCs that enables instances in either VPC to communicate with each other as if they are within the same network.
+* Peering can be between own VPCs or with a VPC in another AWS account **within a single region**.
+* A peering is neither a gateway nor a VPN connection and does not introduce a single point of failure for communication.
+* They are created through **request/accept protocol**. The owner of the requesting VPC sends a request to peer to the owner of the peer VPC. The request needs to be accepted or rejected and **expires in one week**.
+### Exam focus:
+* You cannot create a peering connection between VPCs that have **matching or overlapping CIDR blocks**
+* Cannot creating peering between VPCs in **different regions**
+* Transitive routing is not supported among the peered entities i.e. A-B peering and A-C peering does not mean B-C exist!
+* A VPC may have multiple peering connections, the peering **relationship is one-to-one** i.e. two VPCs can only have a single peering connection between them at the same time. 
+
+## Security Groups
+* A virtual **stateful** firewall at **instance level** that controls inbound and outbound network traffic to AWS resources and EC2 instances.
+* All EC2 instances must be launched into a SG. If a security group is not specified at launch time then the **default SG for the VPC** is used.
+* VPC has a default SG and Network ACL (subnet level firewall)
+* The VPC default SG **allows communication between all resources within the SG**, allows all outbound traffic, and denies all other traffic.
+* You may change the rules for the default SG but you **may not delete* the default SG.
+### Exam focus:
+* You can create up to 500 SG for each VPC
+* You can add up to 50 inbound and 50 outbound rules to each SG. If you need to apply more than 100 rules to an instance, you can associate up to five SGs with each network interface.
+* You can specify **allow rules**, but no deny rules. This is an **important difference between SG and ACLs**.
+* You can specify separate rules for inbound and outbound traffic.
+* By default no inbound traffic is allowed until you allow inbound rules to the SG. (Default SG has an explicit rule that allows instances to communicate within the SG). 
+* By default new SGs have an outbound rule that allows all outbound traffic. You can remove the rule and add outbound rules that allow specific outbound traffic only.
+* SGs are stateful. This means that responses to allowed inbound traffic are allowed to flow outbound regardless of outbound rules and vice versa. **This is an important difference between SG and ACLs**.
+* Instances associated with the same SG can't talk to each other unless you add rules allowing it (exception: the default security group has these rules by default).
+* You can change the SGs with which an instance is associated after launch and the changes will take effect immediately.
+
+## Network ACLs
+* A network ACL is another layer of security that acts as a **stateless firewall** on a **subnet level**.
+* A network ACL is a **numbered list of rules** that are **applied in order**, starting with the lowest numbered rule, to determine whether the traffic is allowed **in or out** of any subnet associated with the network ACL.
+* VPCs have a **default ACL** that is associated with every subnet and it **allows all inbound and outbound traffic**.
+* When you create a new ACL, the initial config is to deny all in and out traffic.
+* Overall every subnet **must be associated** with network ACL.
+### Key diffs between ACL and SG
+* SG operates are instance level (first layer of defense) whereas ACL operates at the subnet level (second layer of defense)
+* SG supports allow rules only whereas **ACL supports both allow and deny rules**
+* SG is stateful, return traffic is always allowed irrespective of its in rules, whereas ACL is stateless, **return traffic must be explicitly allowed by rules**
+* In SG, AWS evaluates all rules before deciding whether to allow traffic, whereas in ACL the AWS processes rules in number order when deciding to allow traffic.
+* SG is applied selectively to individual instances, where ACL is automatically applied to all instances in the associated subnets; this is a backup layer of defense, so you don't have to rely on someone specifying the security group.
+
+
+
+
 ## Legacy 
 * logically isolated network in the AWS Cloud
 * can have further subnets within dedicated for Web, Public IP address/DMZ etc
