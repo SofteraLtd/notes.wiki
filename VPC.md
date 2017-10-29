@@ -22,10 +22,39 @@
 * Each RT is a table specifies a **destination CIDR** and a **target** pair e.g. | 172.31.0.0/16 , local | and | 0.0.0.0/0 , igw |
 
 ## IGW
- 
+* Horizontally scalable, redundant, highly available VPC component.
+* Within VPC the EC2 instances are only aware of their private IP addresses. When traffic is sent to the internet, the IGW translates the reply address to instance's public IP address (or EIP) and maintains a 1-2-1 mapping of the instance private and public IP address. The IGW receive response/incoming Internet Traffic, translates the destination address (public IP) to the private IP address via a lookup on its map and forwards the traffic to the VPC.
+* Must do the three steps to create a public subnet:
+a) Attach IGW to your VPC
+b) Create a subnet route table rule to send all **non-local traffic** (0.0.0.0/0) to the IGW. 0.0.. CIDR means anything else that has no route to be routed to the IGW.
+c) Configure your network ACLs and security group rules to allow relevant traffic to flow to and from your instance.
+* For EC2 instance to send and receive traffic from the internet **assign a public IP or EIP** address
 
+## DHCP
+* Dynamic host config protocol is an industry standard way of passing configuration info to hosts on a TCP/IP network.  E.g. **domain-name** = softera.io - default is domain name for your region e.g. eu-west-1.compute.internal and **domain-name-servers** = The IP addresses of up to four domain name servers, or default is AmazonProvidedDNS.
+* EC2 instances you launch into a non-default VPC are private by default; they're not assigned a public IPv4 address unless you specifically assign one during launch, or you modify the subnet's public IPv4 address attribute. By default, all instances in a non-default VPC receive an unresolvable host name that AWS assigns (for example, ip-10-0-0-202). You can assign your own domain name to your instances, and use up to four of your own DNS servers. To do that, you must specify a special set of DHCP options to use with the VPC.
+* To assign your own hostname to EC2 instances in VPC, create a custom DHCP option set and assign to your VPC. 
+* DHCP options sets are associated with your AWS account so that you can use them across all of your virtual private clouds (VPC).
+* You can create multiple sets of DHCP options, but you can associate only one set of DHCP options with your VPC at a time.
 
+## EIP
+* is a static public IP address in the pool for the region that you can allocate to your account (pull fom the pool) ad release (return to the pool). 
+* allows you to maintain a set of IP addresses that remain fixed while the underlying infra may change over time.
+* **Important points for the exam**:
+* You must first allocate an EIP for use within a VPC and then assign it to an instance.
+* EIPs are specific to a region - not cross reusable across regions
+* one to one relationship exist between network interfaces and EIP
+* can move EIP from one instance to another either within a same VPC or a different VPC in the same region
+* they remain associated with your AWS account until you explicitly release them
+* there's a nominal charge for EIP allocated to account even when they are not associated with a resource
 
+## ENIs
+* Only available in VPCs only, have one public IP and multiple private IP addresses. One primary private IP (from multiple).
+* You can create a network interface, attach it to an instance, detach it from an instance, and attach it to another instance. A network interface's attributes follow it as it is attached or detached from an instance and reattached to another instance. When you move a network interface from one instance to another, network traffic is redirected to the new instance.
+* Each instance in your VPC has a default network interface (the primary network interface) that is assigned a private IPv4 address from the IPv4 address range of your VPC. You cannot detach a primary network interface from an instance. You can create and attach an additional network interface to any instance in your VPC. The number of network interfaces you can attach varies by instance type.
+* Assigning a second network interface to an instance via an ENI alows it to be dual-homes (have network presence in different subnets).
+
+##Legacy
 * logically isolated network in the AWS Cloud
 * can have further subnets within dedicated for Web, Public IP address/DMZ etc
 * all the flexibility of doing same as on-prem - just done virtually
