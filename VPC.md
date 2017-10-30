@@ -109,61 +109,32 @@ d) Specify one or more route tables to control the routing of traffic between yo
 * In SG, AWS evaluates all rules before deciding whether to allow traffic, whereas in ACL the AWS processes rules in number order when deciding to allow traffic.
 * SG is applied selectively to individual instances, where ACL is automatically applied to all instances in the associated subnets; this is a backup layer of defense, so you don't have to rely on someone specifying the security group.
 
+## NAT Instance and GWs
+* A network address translation instance is an AMI designed to accept traffic from instances within a private subnet, translate the **source IP address to the public IP address of the NAT instance**, and forward the traffic to the IGW. In addition the NAT instance maintains the state of the forwarded traffic in order to return response traffic from the internet to the proper instance in the private subnet.
+* For instances in **private subnet** to  access internet to apply security updates, download patches, or update application software, the NAT instance is created in DMZ (public subnet) and used purely to provide internet access to the private subnet instances (DB, App servers).
+* NAT gateway is recommended to use over NAT instance to avoid single point of failure/bottleneck as the GW is a managed service, much easier to setup and has built-in HA.
+* To allow instances within a private subnet to access Internet through the IGW via a NAT GW, you must do the following:
+a) Configure the route table associated with the private subnet to direct Internet-bound traffic to the NAT gateway; b) Allocate EIP and associate it with the NAT gateway.
+* **NAT is not supported for IPv6 traffic—use an egress-only Internet gateway** instead. 
+* To create an AZ independent architecture create a NAT GW in each AZ and configure your routing to ensure that resources use the NAT GW in the same AZ.
+
+## Egress-Only IGW
+* IPv6 addresses are globally unique, and are therefore public by default. If you want your instance to be able to access the Internet, but you want to prevent resources on the Internet from initiating communication with your instance, you can use an egress-only Internet gateway. To do this, create an egress-only Internet gateway in your VPC, and then add a route to your route table that points all IPv6 traffic (::/0) or a specific range of IPv6 address to the egress-only Internet gateway. IPv6 traffic in the subnet that's associated with the route table is routed to the egress-only Internet gateway.
+* An egress-only Internet gateway is stateful: it forwards traffic from the instances in the subnet to the Internet or other AWS services, and then sends the response back to the instances.
+
+## VPGs, CGWs and VPNs
+* To connect an existing DC to VPC using either hardware or software VPN connections, which will make AWS VPC and extension of the data center.
+* Two ways to connect a corporate network to a VPC - VPG and CGW
+* A **VPG** is the VPN concentrator on the AWS side of the VPN connection between the two networks.
+* A **CGW** represents a physical device or a software application on the customer's side of the VPN connection. 
+* After these two elements of a VPC have been created, the last step is to create a VPN tunnel. The tunnel is established after traffic is generated from the customer's side of the VPN connection.
+* You must specify what type of routing that you plan to use when you create a VPN conn. If **CGW supports Border GW Protocol (BGP), then configure the VPN conn for dynamic routing**. Otherwise, configure for static routing. 
+### Exam Focus
+* The VPG is the AWS end of the VPN tunnel
+* The CGW is a hardware or software app on the customer's side of the tunnel
+* You must initiate the tunnel from the CGW to the VPG.
+* VPG supports both dynamic routing with BGP and static routing.
+* The VPN connection consists of two tunnels for higher availability to the VPC.
+ 
 
 
-
-## Legacy 
-* logically isolated network in the AWS Cloud
-* can have further subnets within dedicated for Web, Public IP address/DMZ etc
-* all the flexibility of doing same as on-prem - just done virtually
-* vpc peering to connect 2 vpcs together i.e. merger of 2 firms with aws presence
-* have public ip assigned 
-* enable hybrid cloud - site-to-site vpn
-* public cloud is multi-tenant. For isolation i.e. single tenant dedicated server hardware is possible with vpc
-* vpc cost is zero. vpn cost is somewhat
-* vpc is region wide - region has multiple 2 or more availability zones.
-
-# Elements
-* one or multiple subnets
-* route tables (control how traffic is routing)
-* internet gateways
-* elastic IPs (public ip addresses associated with instances)
-* endpoints to access other aws resources like s3 w/o going to the internet
-* NAT gateways
-* peering connections 
-* netrwork ACLs
-* security groups
-* vpn
-
-# Characteristics
-* AWS reserves 5 IP addresses per subnet (first 4 and last 1) for gateways etc
-* 3 types of subnets - private, public or vpn
-* subnets cannot span AZs
-* single region multiple AZs
-* VPC span multiple AZs
-* CIDR block can be anywhere between 16 - 28
-* can select IP prefix
-
-# Security
-* security groups apply at resource level
-* resource level traffic firewall (instance, elb, etc)
-* ingress and egress
-* stateful: return traffic allowed
-* acl provide source and protocol filtering
-* acls are subnet level traffic firewall (separate inbound and outbound rule set)
-* statless: traffic is strictly filtered
-
-## TAGS
-* Every resource in AWS has a tag, helps with billing to itemize the cost of each and every resource, business unit chargebacks, automation/scripting purposes etc
-
-## NAT Instance 
-* created in DMZ (public subnet) and used purely to provide internet access to the private subnet instances (DB, App servers)
-* NAT gateway is a managed service, much easier to setup and has built-in HA
-* Routing tables are configured to configure who in VPC can access the NAT GW/instance, and its the binding to the subnet.
-
-
-## NAT Bottlenecks
-* NAT instance is a bridge between pvt and public networks. In case a bottleneck, use NAT gateway instead of an instance (recommended)
-* Another strategy is to scale up the NAT instance (increase instance size) or can also use enhanced networking
-* Scale out: add NATs / subnets and distribute workloads
-* HA for NAT is possible i.e. failover to another NAT is supported (NAT Gateway is a platform service already has HA and scalability)
