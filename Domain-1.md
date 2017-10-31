@@ -1,3 +1,4 @@
+#  High Availability, Fault Tolerance and Scalability
 * Accounts for 60% of the exam!
 * **High Availability** - the system will continue to function despite the complete failure of any component of the architecture.
 * **Fault Tolerant** - the system will continue to function **without degradation in performance** despite the complete failure of any component of the architecture.
