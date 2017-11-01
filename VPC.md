@@ -9,6 +9,7 @@
 * Is a segment of a VPC's IP address range where you can launch EC2 instances, RDS databases, and other AWS resources.
 * AWS **reserves** the **first 4** IP addresses and **the last IP address of every subnet** for internal networking use. 
 * Subnets **reside within one availability zone** and cannot span zones. One subnet means one AZ, however, you can have multiple subnets within an AZ.
+* When you provision a VPC, all subnets can communicate to each other by default due to the **local** route
 * Classified a **public**, **private** or **VPN-only**.
 * In public subnet the associated Route table directs the subnet's traffic to the IGW. Private is where there's no IGW routing and VPN-only is where there's RT directs to the VPG and there's no IGW.
 
