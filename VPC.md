@@ -45,7 +45,8 @@ c) Configure your network ACLs and security group rules to allow relevant traffi
 * EIPs are specific to a region - not cross reusable across regions
 * one to one relationship exist between network interfaces and EIP
 * can move EIP from one instance to another either within a same VPC or a different VPC in the same region
-* they remain associated with your AWS account until you explicitly release them
+* they remain associated with your AWS account until you explicitly release them.
+* An instance reboot or stop and start does not disassociate them
 * there's a nominal charge for EIP allocated to account even when they are not associated with a resource
 
 ## ENIs
