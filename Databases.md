@@ -16,3 +16,16 @@
 * For DB migration use native tools like MySQLDump, or AWS DB Migration Service with a UI and support to translate from one DB engine to another.
 * RDS provides a consistent deployment and operational model across multiple different engines. This is achieved by limiting low level access to the infra - you can't SSH into hosts and install custom software!
 * You can only connect using SQL admin tools or use DB option groups and DB param groups to change the behaviour or feature configuration for a DB instance.
+
+## Aurora a hardened MySQL rebadge from AWS
+* AWS Aurora is MySQL++ - a commercially hardened version of MySQL community edition from AWS. Commercial grade, enterprise ready DB at a fraction of a cost.
+* Aurora is a fully managed service, MySQL compatible, 5 times the performance, and provide a transparent switch to existing MySQL users.
+* Aurora has master slave architecture - MultiAZ deployment. Can have up to 15 slaves distributed across different zones.
+
+
+## Licensing
+* Two types of licensing exist for MS SQL Server and Oracle: **Lic Included** and **Bring Your Own**
+* Lic included model, the lic is held by AWS and included in the RDS Instance price.
+* BYOL is where customer brings own and manage, track themselves.
+
+
