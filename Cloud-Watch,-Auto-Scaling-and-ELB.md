@@ -1,0 +1,23 @@
+# Elastic Load Balancing
+* ELB service allows you to distribute traffic across a group of EC2 instances in one or more **Availability Zones**, enabling **high availability** in your app.
+* Supports routing and load balancing of **HTTP**, **HTTPS**, **TCP** and **SSL** traffic to EC2 instances.
+Provides a stable single Canonical Name **CNAME** entry point for DNS configuration and supports both **Internet-facing** and internal **application-facing** load balancers.
+* Built-in health checks for EC2 instances to ensure traffic is not routed to unhealthy instances.
+* Managed service, **scales in and out automatically** to meet the demands of increased application traffic and is **highly available within a region itself as a service**.
+* **Seamless integration with the Auto Scaling service** to automatically scale the EC2 instances behind the load balancer.
+* Also works with VPC to route traffic internally between application tiers.
+* Supports integrated certificate management and SSL termination.
+
+## Types of LBs
+* **Internet-facing load balancer** receives a public DNS name that clients can use to send requests to your application. The DNS servers resolve the DNS name to your load balancer's public IP address, which can be visible to client apps.
+* AWS best practice is always reference a load balancer by its DNS name, instead of by the IP address of the load balancer, in order to provide a single stable entry point.
+* Because Elastic Load Balancing service itself scales in and out, it os not recommended to bind an app to an IP address that may no longer be part of a load balancer's pool of resources.
+* **Internal load balancer** is used to load balance between multiple tiers of an app. E.g. Internet-facing LB might receive and balance external traffic to the web tier whose EC2 instances then send its requests to a load balancer sitting in front of the app tier. Internal LB can be used route traffic to EC2 instances in private subnets.
+* **HTTPS load balancer** for SSL/TLS encrypted connections (SSL offload) for traffic encryption between client and LB and also optionally for connections between LB and your back-end instances.
+* ELB provides security policies that have predefined SSL negotiation configurations to use to negotiate connections between clients and the LB. In order to use SSL, you must install an SSL certificate on the LB that it uses to terminate the connection and then decrypt requests from clients befor esending requests to the back-end EC2 instances. 
+* **ELB does not support SNI Server Name Indication** on your LB. This means that if you want to host multiple websites on a fleet of EC2 instances behind ELB witha  single SSL certificate, you will need to add a **SAN Subject Alternative Name** for each website to the certificate to avoid site users seeing a warning message when the site is accessed.
+
+# Cloud Watch
+* Monitors Cloud resources and applications running on AWS. Collects and track metrics, **collects an monitor log files, and set alarms**
+* Can be leveraged from Auto Scaling to work together to efficiently and cost-effectively deploy highly available optimized workloads on AWS.
+* Provides **basic level of monitoring for no cost** and more detailed level of monitoring for an additional cost
