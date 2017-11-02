@@ -17,10 +17,15 @@
 * RDS provides a consistent deployment and operational model across multiple different engines. This is achieved by limiting low level access to the infra - you can't SSH into hosts and install custom software!
 * You can only connect using SQL admin tools or use DB option groups and DB param groups to change the behaviour or feature configuration for a DB instance.
 
+## Storage options
+* RDS is built using EBS, hence allows you to select the right storage option based on your perf and cost requirements. 
+* Based on DB engine and workload you can scale up to 4 to 6TB provisioned storage and up to 30k IOPS. Supports Magnetic, GP-SSD and Provisioned IOPS SSD.
+* Magnetic is for light IO workloads, GP-SSD is excellent for small to medium sized DBs (general purpose use, best fit!), PIO-SSD for I/O intensive workloads, particularly DB workloads that are sensitive to storage performance.
+
 ## Aurora a hardened MySQL rebadge from AWS
 * AWS Aurora is MySQL++ - a commercially hardened version of MySQL community edition from AWS. Commercial grade, enterprise ready DB at a fraction of a cost.
 * Aurora is a fully managed service, MySQL compatible, 5 times the performance, and provide a transparent switch to existing MySQL users.
-* Aurora has master slave architecture - MultiAZ deployment. Can have up to 15 slaves distributed across different zones.
+* Aurora has master slave architecture - MultiAZ deployment. Can have up to 15 slaves distributed across different zones. Slaves are read-only.
 
 
 ## Licensing
@@ -28,4 +33,13 @@
 * Lic included model, the lic is held by AWS and included in the RDS Instance price.
 * BYOL is where customer brings own and manage, track themselves.
 
+## Backup and Recovery
+* Consistent approach across different DB engines.
+* Two approaches: **Automated backups** and **manual snapshots**. Most use a combination of both!
+*  Each Org has a RPO **Recovery Point Objective** and RTO **Recovery Time Objective** for important applications based on the criticality of the application and the expectatiosn of the users.
+* It's typical to have **RPO measured in minutes** and **RTO measured in hours or even days**
+* RPO is defined as the **maximum period of data loss that is acceptable** in the event of a failure or incident. For example, many systems backup transaction logs every 15 mins to allow them to minimise data loss in the event of an accidental deletion or hardware failure.
+* RTO is defined as the **maximum amount of downtime that is permitted to recover from backup and to resume processing**. For large DBs this can take hours to restore from a full backup. In an event of a hardware failure, you can reduce this to minutes by failing over to another node. You should have a recovery plan that at a minimum, lets you recover from a recent backup.
 
+## Automated Backups
+* 
