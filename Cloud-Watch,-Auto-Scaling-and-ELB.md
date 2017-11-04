@@ -20,4 +20,10 @@ Provides a stable single Canonical Name **CNAME** entry point for DNS configurat
 # Cloud Watch
 * Monitors Cloud resources and applications running on AWS. Collects and track metrics, **collects an monitor log files, and set alarms**
 * Can be leveraged from Auto Scaling to work together to efficiently and cost-effectively deploy highly available optimized workloads on AWS.
-* Provides **basic level of monitoring for no cost** and more detailed level of monitoring for an additional cost
+* **Basic level of monitoring for no cost** and it send a limit number of preselected  metrics every 5 minutes. **Basic is default**
+* 
+* **Detailed monitoring** sends data points to CloudWatch every minute and allows data aggregation. These are at an additional charge.
+* Rich set of metrics are available on each AWS Service, plus you can also define **Custom metrics **that are application specific thresholds and EC2 instance memory consumption metrics that are visible to the OS but not visible to AWS. 
+* Using CW API you can **PUT** custom Metrics into CloudWatch as name-value pairs that can then be used to create events and trigger alarms same as the default CW metrics. Can retrieve metrics from CW using a **GET** request.
+* CW Logs can be used to monitor, store, and access log files from EC2 instances, Cloud Trail, and other sources. 
+* **Stores data for 2 weeks only**. For longer storage use DB or S3.
