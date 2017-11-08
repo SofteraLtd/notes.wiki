@@ -6,8 +6,9 @@
 * Simplifies the setup, operations and scaling of a RDBMS on AWS. Support all mainstream RDBMS providers.
 * Amazon Relational Database Service (Amazon RDS) makes it easy to set up, operate, and scale relational databases in the cloud. It provides cost-efficient and resizable capacity while managing time-consuming database administration tasks, freeing you up to focus on your applications and business.
 * Expose a database endpoint to connect and execute SQL. **No shell level access** and restrict certain system procedures and tables that require advanced privileges.
-* Can use your current **ETL tools** to query, analyse, modify and admin the db in the same way with the same drivers as usual.
 * A **DB Instance** is an isolated db environment deployed in your private network segment in the cloud. Each DB instance runs and and manage a popular commercial or open source db engine on your behalf.
+* A **DB Instance can contain multiple different databases**, all of which you create and manage within the DB Instance itself by executing SQL commands with the Amazon RDS endpoint.
+* These dbs can be created, accessed and managed using the same SQL client tools apps that you use today - can use your current **ETL tools** to query, analyse, modify and admin the dbs in the same way with the same drivers as usual.
 * The compute and memory resources of a DB Instance are determined by its DB Instance Class. There's a huge range starting from db.t2.micro to db.r3.8xlarge. As your need change overtime you can up or downgrade the class.
 * Can also modify the storage size, perf characteristics overtime
 * DB features and common configuration settings are exposed and managed using **DB parameter groups** and **DB option groups**
