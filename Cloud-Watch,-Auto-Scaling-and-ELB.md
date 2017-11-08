@@ -35,3 +35,18 @@ Provides a stable single Canonical Name **CNAME** entry point for DNS configurat
 * Using CW API you can **PUT** custom Metrics into CloudWatch as name-value pairs that can then be used to create events and trigger alarms same as the default CW metrics. Can retrieve metrics from CW using a **GET** request.
 * CW Logs can aggregate application logs from multiple EC2 instances in one place - like LogStash etc and be used to monitor, store, and access log data centrally. 
 * **Stores data for 2 weeks only**. For longer storage use DB or S3.
+
+# Auto Scaling
+## AS Plans
+1. **Maintain current instance levels at all times** - AS perform periodic health check on running instances within an Auto Scaling group and when it finds unhealthy instances, it terminates that and launches a new one. This is for **steady state workloads** that need a consistent number of EC2 instances at all times.
+2. **Manual scaling** is the most basic way to scale your instances. Only need to specify the change in the max, min or desired capacity of your AS group. AS manage the process of creating or terminating instances to maintain the updated capacity. This is useful to pre-warm-up the capacity before a major release/event like a launch of a new game.
+3. **Scheduled scaling** This is based on predictable peaks like end of year, month spikes.
+4. **Dynamic scaling** lets you define parameters that control the AS process in a **scaling policy**. E.g. a policy that adds more EC2 instances to the web tier when the network bandwidth, measured by Amazon CloudWatch, reaches a certain threshold.
+
+## AS Components
+* **Launch Configuration** is the template AS uses to create new instances, is composed of three mandatory parts i.e. **launch config name**, **AMI** and **instance type**, and two optional params **security group Id or name** and **key pair**
+* The **default limit is 100** launch configurations in a region. Limits are raised typically by raising a support ticket
+* **Auto scaling group** is a collection of EC2 instances managed by the AS service. Each ASG contains configuration options to control when to scale in and out. It must contain **ASG name**, **launch config name**, **min** and **max** number of instances that can be in the group. The **desired capacity** is optional param. It defaults to **min** instances. 
+* **ASG** can use ondemand or spot instances. On-demand is default. Sport instances in ASG behave exactly the same as they do outside and require flexible workloads that tolerate instance termination with short notice.
+* **Scaling policy** is a set of instructions that tells AS whether to scale out, launching new EC2 instances referenced in the associated launch config, or scale in and terminate instances. This is used for **dynamic scaling** in combination with the Cloud Watch alarms. A CW alarm sends a message to the ASG, Auto scaling executes the associated policy to scale the ASG. 
+* In large deployments, AS is used to roll out new patches incrementally. The launch config is decoupled from ASG by design so you could modify it by replacing the new AMI, then start terminating or deregistering the old instances one by one.
