@@ -19,8 +19,8 @@ Provides a stable single Canonical Name **CNAME** entry point for DNS configurat
 * ELB provides security policies that have predefined SSL negotiation configurations to use to negotiate connections between clients and the LB. In order to use SSL, you must install an SSL certificate on the LB that it uses to terminate the connection and then decrypt requests from clients before sending requests to the back-end EC2 instances. 
 * **ELB does not support SNI Server Name Indication** on your LB. This means that if you want to host multiple websites on a fleet of EC2 instances behind ELB with a single SSL certificate, you will need to add a **SAN Subject Alternative Name** for each website to the certificate to avoid site users seeing a warning message when the site is accessed.
 
-# LB Products
-[Product Details](https://aws.amazon.com/elasticloadbalancing/details/#details)
+## LB Products
+See [Product Details](https://aws.amazon.com/elasticloadbalancing/details/#details)
 * Application Load Balancer operates at the request level (layer 7), routing traffic to targets - EC2 instances, containers and IP addresses based on the content of the request. Ideal for advanced load balancing of HTTP and HTTPS traffic, Application Load Balancer provides advanced request routing targeted at delivery of modern application architectures, including microservices and container-based applications.
 * Network Load Balancer operates at the connection level (Layer 4), routing connections to targets - Amazon EC2 instances, containers and IP addresses based on IP protocol data. Ideal for load balancing of TCP traffic, Network Load Balancer is capable of handling millions of requests per second while maintaining ultra-low latencies. **Recommended for routing traffic within VPC.**
 * Classic Load Balancer provides basic load balancing across multiple Amazon EC2 instances and operates at both the request level and connection level. Classic Load Balancer is intended for applications that were built within the EC2-Classic network. **Legacy - use Application for general purpose client-facing LB use instead**
