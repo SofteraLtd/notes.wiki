@@ -8,8 +8,7 @@ Provides a stable single Canonical Name **CNAME** entry point for DNS configurat
 * Also works with VPC to route traffic internally between application tiers.
 * Supports integrated certificate management and SSL termination.
 * **Elastic LB built-in health-checks are a) ping, b) connection and c) page request**
-* ELB **listener** is configured with a protocol and a port for front-end (client to load balance) connections and a protocol and a port for back-end (LB to backend- instance) connections (Two connections per use).
-
+* ELB **listener** must be configured to accept incoming traffic. Configured with a protocol and a port for front-end (client to load balance) connections and a protocol and a port for back-end (LB to backend- instance) connections (Two connections per use).
 
 ## Types of LBs
 * **Internet-facing load balancer** receives a public DNS name that clients can use to send requests to your application. The DNS servers resolve the DNS name to your load balancer's public IP address, which can be visible to client apps.
@@ -30,9 +29,9 @@ Provides a stable single Canonical Name **CNAME** entry point for DNS configurat
 * Monitors Cloud resources and applications running on AWS. Collects and track metrics, **collects an monitor log files, and set alarms**
 * Can be leveraged from Auto Scaling to work together to efficiently and cost-effectively deploy highly available optimized workloads on AWS.
 * **Basic level of monitoring for no cost** and it send a limit number of preselected  metrics every 5 minutes. **Basic is default**
-* 
+* Basic monitoring package has only **hypervisor visible metrics such as CPU utilization**. Can't see OS visible metrics like memory utilization.
 * **Detailed monitoring** sends data points to CloudWatch every minute and allows data aggregation. These are at an additional charge.
 * Rich set of metrics are available on each AWS Service, plus you can also define **Custom metrics **that are application specific thresholds and EC2 instance memory consumption metrics that are visible to the OS but not visible to AWS. 
 * Using CW API you can **PUT** custom Metrics into CloudWatch as name-value pairs that can then be used to create events and trigger alarms same as the default CW metrics. Can retrieve metrics from CW using a **GET** request.
-* CW Logs can be used to monitor, store, and access log files from EC2 instances, Cloud Trail, and other sources. 
+* CW Logs can aggregate application logs from multiple EC2 instances in one place - like LogStash etc and be used to monitor, store, and access log data centrally. 
 * **Stores data for 2 weeks only**. For longer storage use DB or S3.
