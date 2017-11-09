@@ -11,6 +11,7 @@
 * For DB migration use native tools like MySQLDump, or AWS DB Migration Service with a UI and support to translate from one DB engine to another.
 * RDS provides a consistent deployment and operational model across multiple different engines. This is achieved by limiting low level access to the infra - you can't SSH into hosts and install custom software!
 * You can only connect using SQL admin tools or use DB option groups and DB param groups to change the behaviour or feature configuration for a DB instance.
+* Maintenance windows are weekly times that you choose/configure - default is 30 mins. Patching and capacity scaling tasks can take the DB offline, hence having Multi-AZ setup can help minimize the impact. 
 
 ## Database Instance
 * A **DB Instance** is an isolated db environment deployed in your private network segment in the cloud. Each DB instance runs and and manage a popular commercial or open source db engine on your behalf.
@@ -24,15 +25,15 @@
 * By default, customers are allowed to have up to a total of 40 Amazon RDS DB instances. 
 
 ## Storage options
-* RDS is built using EBS, hence allows you to select the right storage option based on your perf and cost requirements. 
+* Amazon RDS uses EBS volumes for database and log storage, hence allows you to select the right storage option based on your performance and cost requirements. 
 * Based on DB engine and workload you can scale up to 4 to 6TB provisioned storage and up to 30k IOPS. Supports Magnetic, GP-SSD and Provisioned IOPS SSD.
-* Magnetic is for light IO workloads, GP-SSD is excellent for small to medium sized DBs (general purpose use, best fit!), PIO-SSD for I/O intensive workloads, particularly DB workloads that are sensitive to storage performance.
+* Magnetic is for light IO workloads, GP-SSD is excellent for small to medium sized DBs (general purpose use, best fit!), Provisioned IOPS-SSD for I/O intensive workloads, particularly DB workloads that are sensitive to storage performance.
+* The storage capacity allocated to your DB Instance can be increased while maintaining DB Instance availability. This contrary to any compute change as when the instance class is changed there is a small temp downtime for couple of minutes during the maint window/ 
 
 ## Aurora a hardened MySQL rebadge from AWS
 * AWS Aurora is MySQL++ - a commercially hardened version of MySQL community edition from AWS. Commercial grade, enterprise ready DB at a fraction of a cost.
 * Aurora is a fully managed service, MySQL compatible, 5 times the performance, and provide a transparent switch to existing MySQL users.
 * Aurora has master slave architecture - MultiAZ deployment. Can have up to 15 slaves distributed across different zones. Slaves are read-only.
-
 
 ## Licensing
 * Two types of licensing exist for MS SQL Server and Oracle: **Lic Included** and **Bring Your Own**
@@ -40,12 +41,26 @@
 * BYOL is where customer brings own and manage, track themselves.
 
 ## Backup and Recovery
-* Consistent approach across different DB engines.
-* Two approaches: **Automated backups** and **manual snapshots**. Most use a combination of both!
-*  Each Org has a RPO **Recovery Point Objective** and RTO **Recovery Time Objective** for important applications based on the criticality of the application and the expectatiosn of the users.
+* Each Org has a RPO **Recovery Point Objective** and RTO **Recovery Time Objective** for important applications based on the criticality of the application and the expectatiosn of the users.
 * It's typical to have **RPO measured in minutes** and **RTO measured in hours or even days**
 * RPO is defined as the **maximum period of data loss that is acceptable** in the event of a failure or incident. For example, many systems backup transaction logs every 15 mins to allow them to minimise data loss in the event of an accidental deletion or hardware failure.
 * RTO is defined as the **maximum amount of downtime that is permitted to recover from backup and to resume processing**. For large DBs this can take hours to restore from a full backup. In an event of a hardware failure, you can reduce this to minutes by failing over to another node. You should have a recovery plan that at a minimum, lets you recover from a recent backup.
+* RDS provides a consistent approach across different DB engines.
+* Two approaches: **Automated backups** and **manual snapshots**. Most use a combination of both!
+1. Automated Backups
+* The automated backup feature of Amazon RDS enables point-in-time recovery of your DB instance.
+* When automated backups are turned on for your DB Instance, Amazon RDS automatically performs a full daily snapshot of your data (during your preferred backup window) and captures transaction logs (as updates to your DB Instance are made)
+* When you initiate a point-in-time recovery, transaction logs are applied to the most appropriate daily backup in order to restore your DB instance to the specific time you requested.
+* Amazon RDS retains backups of a DB Instance for a limited, user-specified period of time called the retention period, which by default is 7 days but can be set to up to 35 days.
+2. Manual DB Snapshots
+* DB Snapshots are user-initiated and enable you to back up your DB instance in a known state as frequently as you wish, and then restore to that specific state at any time. 
+* **Note: When you perform a restore operation to a point in time or from a DB Snapshot, a new DB Instance is created** with a new endpoint (the old DB Instance can be deleted if so desired). This is done to enable you to create multiple DB Instances from a specific DB Snapshot or point in time.
 
-## Automated Backups
-* 
+
+## Version upgrades
+* DB version upgrades are manual (in maintenance window or immediate) and auto is **Auto Minor Version Upgrade** setting is Yes. **Test the upgrade first** by creating a DB snapshot of your existing DB instance, restoring from the DB snapshot to create a new DB instance, and then initiating a version upgrade for the new DB instance.
+* People on deprecated versions are given 3 months grace period for minor version upgrades and 6 months for major version upgrade, after which an auto upgrade is made by AWS in the maintenance window. 
+
+## Debugging
+* Debug low query perf a) For production databases we encourage you to enable Enhanced Monitoring b) High levels of CPU utilization can reduce query performance and in this case you may want to consider scaling your DB instance class. For more information on monitoring your DB instance. c) Use DB engine specific techniques like for MySQL/MariaDB you can set the "slow_query_log" DB Parameter and query the mysql.slow_log table to review the slow-running SQL queries.
+ 
