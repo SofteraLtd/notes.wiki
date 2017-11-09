@@ -3,9 +3,16 @@
 * Redshift is a purpose built Data warehouse for OLAP use
 
 # RDS
-* Simplifies the setup, operations and scaling of a RDBMS on AWS. Support all mainstream RDBMS providers.
-* Amazon Relational Database Service (Amazon RDS) makes it easy to set up, operate, and scale relational databases in the cloud. It provides cost-efficient and resizable capacity while managing time-consuming database administration tasks, freeing you up to focus on your applications and business.
+* Amazon RDS manages the work involved in setting up a relational database: from provisioning the infrastructure capacity you request to installing the database software. Once your database is up and running, Amazon RDS automates common administrative tasks such as performing backups and patching the software that powers your database. With optional Multi-AZ deployments, Amazon RDS also manages synchronous data replication across Availability Zones with automatic failover.
 * Expose a database endpoint to connect and execute SQL. **No shell level access** and restrict certain system procedures and tables that require advanced privileges.
+*  Using the Multi-AZ deployment option, you can run mission-critical workloads with high availability and built-in automated fail-over from your primary database to a synchronously replicated secondary database.
+* Using Read Replicas (async replicated), you can scale out beyond the capacity of a single database deployment for read-heavy database workloads.
+* Scale up or down **compute memory and storage** of your database instance on the fly. 
+* For DB migration use native tools like MySQLDump, or AWS DB Migration Service with a UI and support to translate from one DB engine to another.
+* RDS provides a consistent deployment and operational model across multiple different engines. This is achieved by limiting low level access to the infra - you can't SSH into hosts and install custom software!
+* You can only connect using SQL admin tools or use DB option groups and DB param groups to change the behaviour or feature configuration for a DB instance.
+
+## Database Instance
 * A **DB Instance** is an isolated db environment deployed in your private network segment in the cloud. Each DB instance runs and and manage a popular commercial or open source db engine on your behalf.
 * A **DB Instance can contain multiple different databases**, all of which you create and manage within the DB Instance itself by executing SQL commands with the Amazon RDS endpoint.
 * These dbs can be created, accessed and managed using the same SQL client tools apps that you use today - can use your current **ETL tools** to query, analyse, modify and admin the dbs in the same way with the same drivers as usual.
@@ -14,9 +21,7 @@
 * DB features and common configuration settings are exposed and managed using **DB parameter groups** and **DB option groups**
 * The parameter group act as a container for engine configuration values that can be applied to one or more DB instances. Changing them for an existing instance would require a reboot.
 * Option group acts as a container for engine features, which is blank by default. This is where you can specify installing optional packs like Oracle Statspack, SQL Server Mirroring extension.
-* For DB migration use native tools like MySQLDump, or AWS DB Migration Service with a UI and support to translate from one DB engine to another.
-* RDS provides a consistent deployment and operational model across multiple different engines. This is achieved by limiting low level access to the infra - you can't SSH into hosts and install custom software!
-* You can only connect using SQL admin tools or use DB option groups and DB param groups to change the behaviour or feature configuration for a DB instance.
+* By default, customers are allowed to have up to a total of 40 Amazon RDS DB instances. 
 
 ## Storage options
 * RDS is built using EBS, hence allows you to select the right storage option based on your perf and cost requirements. 
