@@ -47,7 +47,7 @@
 * RTO is defined as the **maximum amount of downtime that is permitted to recover from backup and to resume processing**. For large DBs this can take hours to restore from a full backup. In an event of a hardware failure, you can reduce this to minutes by failing over to another node. You should have a recovery plan that at a minimum, lets you recover from a recent backup.
 * RDS provides a consistent approach across different DB engines.
 * Two approaches: **Automated backups** and **manual snapshots**. Most use a combination of both!
-1. Automated Backups
+1. Automated Backups (enabled by default)
 * The automated backup feature of Amazon RDS enables point-in-time recovery of your DB instance.
 * When automated backups are turned on for your DB Instance, Amazon RDS automatically performs a full daily snapshot of your data (during your preferred backup window) and captures transaction logs (as updates to your DB Instance are made)
 * When you initiate a point-in-time recovery, transaction logs are applied to the most appropriate daily backup in order to restore your DB instance to the specific time you requested.
@@ -55,7 +55,10 @@
 2. Manual DB Snapshots
 * DB Snapshots are user-initiated and enable you to back up your DB instance in a known state as frequently as you wish, and then restore to that specific state at any time. 
 * **Note: When you perform a restore operation to a point in time or from a DB Snapshot, a new DB Instance is created** with a new endpoint (the old DB Instance can be deleted if so desired). This is done to enable you to create multiple DB Instances from a specific DB Snapshot or point in time.
-
+* **Backup windows** are user defined. During the backup window, storage I/O may be briefly suspended while the backup process initializes (typically under a few seconds) and you may experience a brief period of elevated latency. There is no I/O suspension for Multi-AZ DB deployments, since the backup is taken from the standby.
+* Amazon RDS DB snapshots and automated backups are stored in S3.
+* Automated backups are deleted when the DB Instance is deleted. Only manually created DB Snapshots are retained after the DB Instance is deleted.
+* When you delete a DB Instance, you can create a final DB Snapshot upon deletion; if you do, you can use this DB Snapshot to restore the deleted DB Instance at a later date. Amazon RDS retains this final user-created DB Snapshot.
 
 ## Version upgrades
 * DB version upgrades are manual (in maintenance window or immediate) and auto is **Auto Minor Version Upgrade** setting is Yes. **Test the upgrade first** by creating a DB snapshot of your existing DB instance, restoring from the DB snapshot to create a new DB instance, and then initiating a version upgrade for the new DB instance.
