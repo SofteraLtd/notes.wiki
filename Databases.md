@@ -5,9 +5,13 @@
 # RDS
 * Amazon RDS manages the work involved in setting up a relational database: from provisioning the infrastructure capacity you request to installing the database software. Once your database is up and running, Amazon RDS automates common administrative tasks such as performing backups and patching the software that powers your database. With optional Multi-AZ deployments, Amazon RDS also manages synchronous data replication across Availability Zones with automatic failover.
 * Expose a database endpoint to connect and execute SQL. **No shell level access** and restrict certain system procedures and tables that require advanced privileges.
-*  Using the Multi-AZ deployment option, you can run mission-critical workloads with high availability and built-in automated fail-over from your primary database to a synchronously replicated secondary database. This **adds resiliency but not performance** as all read and writes only happen with the **primary instance**. 
+*  Using the Multi-AZ deployment option, you can run mission-critical workloads with high availability and built-in automated fail-over from your primary database to a synchronously replicated secondary database. This **adds resiliency but not performance** as all read and writes only happen with the **primary instance**.
 * Using Read Replicas (async replicated), you can scale out beyond the capacity of a single database deployment for read-heavy database workloads. This is a **performance** measure. Note read replicas as setup in own DB instances.
 * Another perf measure is to stand-up ElastiCache in front which can intercept and provide both **read and write** operations in front of going direct to the DB.
+* In MultiAz setup, in the event of planned database maintenance, DB instance failure, or an Availability Zone failure, Amazon RDS will automatically failover to the standby so that database operations can resume quickly without administrative intervention.
+* The fault tolerance offered by Multi-AZ deployments make them a natural fit for production environments.
+* To help you to scale beyond the capacity constraints of a single DB Instance for read-heavy database workloads, Amazon RDS offers **Read Replica**s. You can create a Read Replica of a given source DB Instance using the AWS Management Console, the RDS API, or the AWS Command Line Interface. Once the Read Replica is created, database updates on the source DB instance will be propagated to the Read Replica. You can create multiple Read Replicas for a given source DB Instance and distribute your application’s read traffic amongst them.
+* **Read Replicas** are supported by Amazon Aurora, Amazon RDS for MySQL, MariaDB and PostgreSQL. Unlike Multi-AZ deployments, Read Replicas for these engines use each's built-in replication technology and are subject to its strengths and limitations. 
 * Scale up or down **compute memory and storage** of your database instance on the fly. 
 * For DB migration use native tools like MySQLDump, or AWS DB Migration Service with a UI and support to translate from one DB engine to another.
 * RDS provides a consistent deployment and operational model across multiple different engines. This is achieved by limiting low level access to the infra - you can't SSH into hosts and install custom software!
@@ -16,7 +20,6 @@
 * Amazon RDS supports encryption at rest for all database engines, using keys you manage using AWS Key Management Service (KMS). On a database instance running with Amazon RDS encryption, data stored at rest in the underlying storage is encrypted, as are its automated backups, read replicas, and snapshots. Encryption and decryption are handled transparently.
 * Amazon RDS for Oracle and SQL Server support those engines' **TDE** - Transparent Data Encryption technologies. Transparent Data Encryption in Oracle is integrated with AWS CloudHSM, which allows you to securely generate, store, and manage your cryptographic keys in single-tenant Hardware Security Module (HSM) appliances within the AWS cloud. For more information, see the Amazon RDS User's Guide sections on Oracle and SQL Server.
 * You can control the actions that your AWS IAM users and groups can take on RDS resources. You do this by referencing the RDS resources in the AWS IAM policies that you apply to your users and groups. RDS resources that can be referenced in an AWS IAM policy includes DB Instances, DB Snapshots, Read Replicas, DB Security Groups, DB Option Groups, DB Parameter Groups, Event Subscriptions and DB Subnet Groups. In addition, you can tag these resources to add additional metadata to your resources. By using tagging, you can categorize your resources (e.g. "Development" DB Instances, "Production" DB Instances, "Test" DB Instances etc), and write AWS IAM policies that list the permissions (i.e. actions) that can taken on resources with the same tags.
-
 
 ## Database Instance
 * A **DB Instance** is an isolated db environment deployed in your private network segment in the cloud. Each DB instance runs and and manage a popular commercial or open source db engine on your behalf.
@@ -29,7 +32,6 @@
 * Option group acts as a container for engine features, which is blank by default. This is where you can specify installing optional packs like Oracle Statspack, SQL Server Mirroring extension.
 * By default, customers are allowed to have up to a total of 40 Amazon RDS DB instances. 
 * Yu can **monitor your DB config** by using **AWS Config** to continuously record configurations changes to Amazon RDS DB Instances, DB Subnet Groups, DB Snapshots, DB Security Groups, and Event Subscriptions and receive notification of changes through Amazon Simple Notification Service (SNS). You can also create AWS Config Rules to evaluate whether these RDS resources have the desired configurations.  
-
 
 ## Storage options
 * Amazon RDS uses EBS volumes for database and log storage, hence allows you to select the right storage option based on your performance and cost requirements. 
