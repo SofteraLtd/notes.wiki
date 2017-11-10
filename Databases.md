@@ -6,7 +6,8 @@
 * Amazon RDS manages the work involved in setting up a relational database: from provisioning the infrastructure capacity you request to installing the database software. Once your database is up and running, Amazon RDS automates common administrative tasks such as performing backups and patching the software that powers your database. With optional Multi-AZ deployments, Amazon RDS also manages synchronous data replication across Availability Zones with automatic failover.
 * Expose a database endpoint to connect and execute SQL. **No shell level access** and restrict certain system procedures and tables that require advanced privileges.
 *  Using the Multi-AZ deployment option, you can run mission-critical workloads with high availability and built-in automated fail-over from your primary database to a synchronously replicated secondary database. This **adds resiliency but not performance** as all read and writes only happen with the **primary instance**. 
-* Using Read Replicas (async replicated), you can scale out beyond the capacity of a single database deployment for read-heavy database workloads. This is for improving **performance**..
+* Using Read Replicas (async replicated), you can scale out beyond the capacity of a single database deployment for read-heavy database workloads. This is a **performance** measure. Note read replicas as setup in own DB instances.
+* Another perf measure is to stand-up ElastiCache in front which can intercept and provide both **read and write** operations in front of going direct to the DB.
 * Scale up or down **compute memory and storage** of your database instance on the fly. 
 * For DB migration use native tools like MySQLDump, or AWS DB Migration Service with a UI and support to translate from one DB engine to another.
 * RDS provides a consistent deployment and operational model across multiple different engines. This is achieved by limiting low level access to the infra - you can't SSH into hosts and install custom software!
@@ -39,6 +40,7 @@
 * Two types of licensing exist for MS SQL Server and Oracle: **Lic Included** and **Bring Your Own**
 * Lic included model, the lic is held by AWS and included in the RDS Instance price.
 * BYOL is where customer brings own and manage, track themselves.
+* Oracle and SQL server are commercial products - their **enterprise licenses only work with BYOL model**. Their included lic only allows to use the Standard/Express editions of two products.
 
 ## Backup and Recovery
 * Each Org has a RPO **Recovery Point Objective** and RTO **Recovery Time Objective** for important applications based on the criticality of the application and the expectatiosn of the users.
