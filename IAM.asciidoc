@@ -19,4 +19,16 @@
 * Rotate credentials regularly, otherwise people will never change passwords
 * Use policy conditions for extra security
 
+# Policies
+* Made up of 4 primary parts:
+    * **Effect**
+    * **Actions**
+    * **Resources** 
+    * **Conditions**
+* Effect is just **ALLOW** or **DENY** - with both which one takes precedence? - the DENY - based on least privileges!
+* Actions are specific privs like what can you do! They are fine-grained e.g. s3:CreateBucket
+* Resource is ARN - S3 Bucket 'Sales EU'
+* Conditions are to provide very granular time sensitive privileges - Date on or after Nov 24, 2017 at 8 AM
+* All above is put together in one policy and assign to a group or a role
+* Logical OR is applied within and across all policies 
 
