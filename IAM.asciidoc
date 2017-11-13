@@ -1,0 +1,7 @@
+* IAM is **global** - anything you create will be available globally!
+
+# Groups
+* Define groups like IT Admin, Software Developer etc and then assign permissions (policies) to a group. Then just add/drop users from the group instead. 
+* A User can be in multiple groups e.g. a Developer who's also an Admin!
+* Groups can't be nested into each other - must stay standalone. Sharing is by having users partake in multiple groups.
+
