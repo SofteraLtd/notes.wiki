@@ -1,7 +1,22 @@
 * IAM is **global** - anything you create will be available globally!
+* Email is used only for the root account - rest of all IAM User accounts are simply names
+* Root account should be MFA enabled and should NEVER be used for day to day jobs
+* Password policies are account-wide - not specific to IAM users. To have different policies you need multiple Amazon root users!
 
 # Groups
 * Define groups like IT Admin, Software Developer etc and then assign permissions (policies) to a group. Then just add/drop users from the group instead. 
 * A User can be in multiple groups e.g. a Developer who's also an Admin!
 * Groups can't be nested into each other - must stay standalone. Sharing is by having users partake in multiple groups.
+* Can you override and add more restrictive permissions to a user while he stays under a group? Put him in a separate group or add him to another group with deny policies in it.
+
+# Users and Groups Best Practices
+* Lock away the root account - it can't be limited. Lock away the MFA token also. Treat them like Credit cards!
+* Create individual IAM users for each individual person
+* Use groups to delegate the permissions
+* Follow the principal of **granting least privileges**
+* Use strong password policy for IAM users
+* Enable MFA for any privileged users
+* Rotate credentials regularly, otherwise people will never change passwords
+* Use policy conditions for extra security
+
 
