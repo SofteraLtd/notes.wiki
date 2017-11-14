@@ -31,4 +31,23 @@
 * Conditions are to provide very granular time sensitive privileges - Date on or after Nov 24, 2017 at 8 AM
 * All above is put together in one policy and assign to a group or a role
 * Logical OR is applied within and across all policies 
+* **Policy Simulator** is excellent to test out existing or new and find the impact of policy changes. Makes it much easier to test the policies for different users! You can see all Users policies in one place.
+
+# Roles
+* For cross account access, delegation and federation
+* A role is an IAM object and is associated with a set of permissions just like User or Group
+* **Roles are assumed by users, web services, or a federated user**
+* Advantage is that you don't need to create permanent credentials. The role will exist permanently and users will come and go to use it
+* Provide temp credentials for granting access to apps and services
+* You can federate using existing active directory accounts, Facebook, Google accounts etc
+* Different Amazon accounts can get access using this
+* Admin creates a role and then allows different entities to assume that role (delegate)
+* The delegation can be done within the same AWS account (EC2 instance is delegated via a role to access DynamoDB), between accounts owned by the same Org (multiple AWS accounts across regions), or between accounts owned by different organizations.
+* Roles have two separate policies
+    * **Trust Policy** with roles that define **who can assume the role**
+    * **Permissions policy** is **what actions and resources a user can use**
+* Prior to roles the old way was to store credentials inside / with the application code. **Not a security best practice**
+* EC2 instance has a role attached which now allows it to do whatever on S3, DynamoDB etc it needs to do. Nothing goes inside the application code. Any or all apps on that EC2 instance will now have the role/access.
+* The EC2 instance should be purpose built used for single responsibility, keeping with the least privileges principal
+
 
