@@ -44,10 +44,24 @@
 * Admin creates a role and then allows different entities to assume that role (delegate)
 * The delegation can be done within the same AWS account (EC2 instance is delegated via a role to access DynamoDB), between accounts owned by the same Org (multiple AWS accounts across regions), or between accounts owned by different organizations.
 * Roles have two separate policies
-    * **Trust Policy** with roles that define **who can assume the role**
+    * **Trust Policy** with roles that define **who can assume the role** e.g. EC2 instances
     * **Permissions policy** is **what actions and resources a user can use**
 * Prior to roles the old way was to store credentials inside / with the application code. **Not a security best practice**
-* EC2 instance has a role attached which now allows it to do whatever on S3, DynamoDB etc it needs to do. Nothing goes inside the application code. Any or all apps on that EC2 instance will now have the role/access.
+* EC2 instance has a role attached which now allows it to do whatever on S3, DynamoDB etc it needs to do. Nothing goes inside the application code. Any or all apps on that EC2 instance will now have the role/access
+* You can only assign roles to EC2 at their build time - can't add them later (under Assign IAM Role)
 * The EC2 instance should be purpose built used for single responsibility, keeping with the least privileges principal
+* Another common use case and best practice: Use roles to provide privileges to temp consultants working for a firm can have roles to manage the systems w/o having own accounts created / maintained
+* Admins from multiple regions can assume roles in another region and provide backup when the regional admin is off, without having own accounts defined per region / AWS account
+
+## Demo 
+* Assigning a role to access S3 bucket to EC2 instances
+* Define a role with appropriate policy and then create the EC2 instance with the IAM role
+* Verify it works by login to the EC2 instance and check instance's meta data
+> curl http://169.254.169.254/latest/meta-data/iam/security-credentials/<rolename>
+* Test
+> aws s3 ls s3://<bucket name>
+* You can copy any image files locally and just reference them locally from your website
+
+
 
 
