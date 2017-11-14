@@ -86,6 +86,39 @@
 * Display: **which user**, **which AWS service**, **request params** that were part of the access, **source IP**, **what time**, and finally **response (output)**
 * Common **use cases** include **security analysis**, **track changes to AWS resources**, **trouble shoot operational differences**, **compliance checks**
 * In security analysis it can **track changes to your IAM policies**, or someone trying to **login into (hack) your AWS account**, or when someone is trying to **access via API and fails at auth**
-* You enable CT on region by region bases - **recommended to enable in all regions** even if you are not using them.
-* You create an S3 bucket and can take all logs from all locations and store centrally
-* 
+* You enable CT on region by region bases - **recommended to enable in all regions** even if you are not using them. The CT console has an option to enable for all regions!
+* You create an S3 bucket and can consolidate all logs from all locations and store them centrally
+* Cloud Trail export to S3, with life cycle policy to move / archive stuff into Glacier
+
+## Access Advisor
+* Help identify unnecessary permissions (principle of least privs)
+* Simply tells you when the service is last accessed using a user
+* When users move roles within a firm they could have stale groups / roles in AWS still assigned. This tool can help identify those
+
+## Credential Report
+* Helps us figure out which keys are associated with which users and when were they last rotated
+* Helps with the compliance reports etc
+* Lists all users in your account and the status of their various credentials, including passwords, access keys, and MFA devices
+* Making sure the passwords and access keys are rotated frequently
+
+## Trusted Advisor
+* Online resource helps reduce your cost, increase your overall performance, improve security by optimizing your environment.
+* Looks for cost optimizations since you don't use them
+* Give you performance tips (via CloudWatch data that is already enabled at Hypervisor level)
+* Help us on security
+* And on Fault tolerance etc
+* Notify for issues via Trusted Advisor Notifications
+* Recent changes in AWS and alert you if you want to leverage them
+* Provide Action Links - suggestions on how to improve things
+
+## Inspector
+* Its an **application security assessment tool**
+* Select the template for compliance standard rules for your app
+* On security findings it provides guidance 
+* Includes scanning and activity monitoring engine
+* includes a lib of common vulnerabilities, best practices, and compliance standards
+* Can be automated via APIs
+* Has telemetry by collecting behavioral data from runtime
+* In IAM it can check the **password min/max age**, **password complexity**
+* Agent-based service. Priced per agent per assessment per month
+
