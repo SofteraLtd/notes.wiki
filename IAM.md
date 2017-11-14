@@ -57,9 +57,9 @@
 * Assigning a role to access S3 bucket to EC2 instances
 * Define a role with appropriate policy and then create the EC2 instance with the IAM role
 * Verify it works by login to the EC2 instance and check instance's meta data
-> curl http://169.254.169.254/latest/meta-data/iam/security-credentials/'<rolename>'
+> curl http://169.254.169.254/latest/meta-data/iam/security-credentials/'rolename'
 * Test
-> aws s3 ls s3://'<bucket name>'
+> aws s3 ls s3://'bucket name'
 * You can copy any image files locally and just reference them locally from your website
 
 
