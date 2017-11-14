@@ -122,3 +122,16 @@
 * In IAM it can check the **password min/max age**, **password complexity**
 * Agent-based service. Priced per agent per assessment per month
 
+# Multiple AWS Accounts
+* Use cases:
+    * Reduce the size of blast radius after security breach
+    * Isolation between workloads of administrators
+    * Limit visibility of workloads by different administrators
+    * Isolation of auditing data
+* May be for different environments or due to LOBs or even Projects
+* Has challenges i.e. with **centralized billing**, cost and usage, ensuring consistent security/policies between accounts etc
+* Consolidated Billing in AWS is essential with multi accounts under single Org. One account is designated as **payer** account for the Org. Enable this feature on the Payer account and add all other accounts under it. The payer account use the same email as Root account
+    * Get only One bill
+    * Still can see the charges separately under each individual account
+    * You get volume discounts that are applied across all the accounts
+* Use Roles for cross account access
