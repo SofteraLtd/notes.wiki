@@ -62,6 +62,22 @@
 > aws s3 ls s3://'bucket name'
 * You can copy any image files locally and just reference them locally from your website
 
+# Auditing
+> Who, Which Resource accessed, Action Taken, When and Where, and What Result/Outcome of that action?
+* Help maintain individual accountability
+* Provide data security and reliability 
+* and Troubleshooting and remediating issues
+* Required for compliance and regulatory reasons
 
-
-
+## Tools
+1. CloudTrail
+    * Track the API access of all tools within AWS - SDK, Console, CLI.
+    * **Who did what within the account**
+2. Amazon Inspector
+    * **Who did what within the instance**
+    * Has templates associated with it
+3. Trusted Advisor
+    * How to optimize the account from security perspective
+4. Access Advisor
+    * Great tool to tell who's accessing what and great when used with **Credential Report**
+5. Credential Report
