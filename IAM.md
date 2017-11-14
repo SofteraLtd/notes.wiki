@@ -69,7 +69,7 @@
 * and Troubleshooting and remediating issues
 * Required for compliance and regulatory reasons
 
-## Tools
+## Tools for Auditing
 1. CloudTrail
     * Track the API access of all tools within AWS - SDK, Console, CLI.
     * **Who did what within the account**
@@ -81,3 +81,11 @@
 4. Access Advisor
     * Great tool to tell who's accessing what and great when used with **Credential Report**
 5. Credential Report
+
+## CloudTrail
+* Display: **which user**, **which AWS service**, **request params** that were part of the access, **source IP**, **what time**, and finally **response (output)**
+* Common **use cases** include **security analysis**, **track changes to AWS resources**, **trouble shoot operational differences**, **compliance checks**
+* In security analysis it can **track changes to your IAM policies**, or someone trying to **login into (hack) your AWS account**, or when someone is trying to **access via API and fails at auth**
+* You enable CT on region by region bases - **recommended to enable in all regions** even if you are not using them.
+* You create an S3 bucket and can take all logs from all locations and store centrally
+* 
