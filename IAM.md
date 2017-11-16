@@ -44,7 +44,7 @@
     * And **federation**, granting access to users authenticated by external systems. Orgs already have ID respoitory outside of AWS like Active Directory, LDAP, and for web-based identities like Google and Facebook. IAM Identity Providers allow to federate these users and provide them access to resources via roles.
 * A role is an IAM object and is associated with a set of permissions just like User or Group
 * **Roles are assumed by users, web services, or a federated user**
-* Advantage is that you don't need to create permanent credentials. The role will exist permanently and users will come and go to use it
+* Advantage is that you don't need to create permanent credentials and manage password policies, key rotations etc. The role will exist permanently and users will come and go to use it
 * Provide temp credentials for granting access to apps and services
 * You can federate using existing active directory accounts, Facebook, Google accounts etc
 * Different Amazon accounts can get access using this
