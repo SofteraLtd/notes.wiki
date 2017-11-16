@@ -34,7 +34,11 @@
 * **Policy Simulator** is excellent to test out existing or new and find the impact of policy changes. Makes it much easier to test the policies for different users! You can see all Users policies in one place.
 
 # Roles
-* For cross account access, delegation and federation
+* For granting specific privileges to specific actors for a set duration of time. These actors can be authenticated by AWS or some trusted external system. When of these actors assumes a role, AWS provides the actors with a temporary security token using STS that actor can use to access the resource. The security token's lifespan is from 15 mins to 36 hours and its specified at creation time.
+* **Roles and temp security tokens enable a number of use cases on AWS**:
+    * **EC2 Roles** assumed by application running on EC2 to access other resources such a DynamoDB without storing credentials in the app code
+    * For **Cross account access** - internal accounts from different regions or accounts from customers, suppliers and avoid distributing access keys to other accounts especially from outside firm!!
+    * And **federation**, granting access to users authenticated by external systems like Google, Facebook
 * A role is an IAM object and is associated with a set of permissions just like User or Group
 * **Roles are assumed by users, web services, or a federated user**
 * Advantage is that you don't need to create permanent credentials. The role will exist permanently and users will come and go to use it
