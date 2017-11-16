@@ -2,7 +2,10 @@
 * Email is used only for the root account - rest of all IAM User accounts are simply names
 * Root account should be MFA enabled and should NEVER be used for day to day jobs
 * Password policies are account-wide - not specific to IAM users. To have different policies you need multiple Amazon root users!
-
+* **Three types of principals**:
+    * **Root User** - Permanent and access can't be restricted
+    * **IAM User** - Durable, can be removed by an IAM admin and access is controlled via policy
+    * **Roles/Temp Security Tokens** - Temporary, expire after specific time interval and access is controlled by policy
 # Groups
 * Define groups like IT Admin, Software Developer etc and then assign permissions (policies) to a group. Then just add/drop users from the group instead. 
 * A User can be in multiple groups e.g. a Developer who's also an Admin!
@@ -38,7 +41,7 @@
 * **Roles and temp security tokens enable a number of use cases on AWS**:
     * **EC2 Roles** assumed by application running on EC2 to access other resources such a DynamoDB without storing credentials in the app code
     * For **Cross account access** - internal accounts from different regions or accounts from customers, suppliers and avoid distributing access keys to other accounts especially from outside firm!!
-    * And **federation**, granting access to users authenticated by external systems like Google, Facebook
+    * And **federation**, granting access to users authenticated by external systems. Orgs already have ID respoitory outside of AWS like Active Directory, LDAP, and for web-based identities like Google and Facebook. IAM Identity Providers allow to federate these users and provide them access to resources via roles.
 * A role is an IAM object and is associated with a set of permissions just like User or Group
 * **Roles are assumed by users, web services, or a federated user**
 * Advantage is that you don't need to create permanent credentials. The role will exist permanently and users will come and go to use it
