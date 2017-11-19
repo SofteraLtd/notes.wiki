@@ -1,0 +1,9 @@
+* Managed service on the cloud with highly available managed cluster of Memcache or Redis that auto detects and replace faulty nodes
+* Protocol compliant with Memcache or Redis, hence migration is simply repointing the endpoint to cloud managed cluster
+* Ideal for frequent, read-heavy use-cases such as **Product catalog, social networking, gaming, media sharing, Q & A portals etc and also for compute intensive tasks like recommendations engine etc.
+* Use **Memcached** when you need a simple, in-memory object store that can be easily partitioned and scale horizontally. Memcache **cluster can have up to 20** nodes!
+* Use **Redis** when you need to back up and restore your data, need many clones or read replicas, or looking for **advanced functionality like sort and rank or leaderboards** that Redis natively supports.
+* ElastiCache cluster running Redis can be scaled horizontally first by creating a replication group, then by creating additional clusters and adding them to the replication group. **A Redis cluster can have one node only**. Can add 5 additional read-only nodes to the replication group. The primary is read-write only.
+* Memcached cluster can be scaled horizontally by adding and removing additional cache nodes to the cluster. The ElastiCache client library (.Net, Java and PHP) supports **Auto Discovery** and can discover new nodes added or removed from the cluster without having to hardcode the list of nodes.
+* Memcached are memory only, so no backups are possible. **Backups** are for Redis cluster only. You can create manual or automated daily snapshots. The snapshots can be used for recovery and stating new nodes booted from the snapshot.
+* Secure ElastiCache cluster endpoints using **security-groups**, ACLs and also running them within the private subnets of a VPC.
