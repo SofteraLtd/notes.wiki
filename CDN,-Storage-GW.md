@@ -2,7 +2,6 @@
 * In most cases using a CDN is completely transparent - end users simply experience better performance while the load on your original website is reduced.
 * **How it works** - When a user requests your content that you are serving with Cloudfront, the user is routed to the edge location with lowest latency (time delay), so content is delivered with the best possible performance. If the content is not currently in that edge location, CloudFront retrieves it from the origin server (S3/Webserver) with the definitive versions of your files.
 * It optimizes downloads by using geolocation to identify the geographical location of users, then serving and caching content at the edge location closes to each user to maximize performance.
-
 * Cloudfront works as an origin server for multiple other AWS services such as S3 buckets, S3 static sites, EC2, ELB, Route53 and can also front the non-AWS on-prem sites.
 * Support all content that can be served over HTTP and HTTPS. Can host **static assets** such as HTML files, images, JS, CSS files, audio and video files, software binaries etc. It can also serve **dynamic content**, hence it can actually be used to deliver your entire website!
 * Supports **media streaming** using both HTTP and RTMP
@@ -26,17 +25,17 @@
 * On prem virtual appliance to bring Cloud Storage to on-prem applications using familiar standard storage interfaces such as NFS (file), iSCSI (block).
 * Transparently store data on Cloud storage such as S3, Glacier an EBS in Cloud-native format - once the data is in Cloud it can be used 
 * Has three modes: File Gateway, Volume Gateway and Tape Gateway
-* File GW (NFS): On prem file storage that is backed by Amazon S3 objects.
-* Volume GW (iSCSI): On-prem block storage backed by S3 and EBC snapshots
-* Tape GW (iSCSI): Virtual tape storage in S3 and Glacier with VTL management
+* **File GW** (NFS): On prem file storage that is backed by Amazon S3 objects.
+* **Volume GW** (iSCSI): On-prem block storage backed by S3 and EBC snapshots
+* **Tape GW** (iSCSI): Virtual tape storage in S3 and Glacier with VTL management
 * All storage gateways do:
     * use standard storage protocols to seamlessly integrate with on-prem applications (NFS, iSCSI etc)
     * local caching to provide low latency access to your data locally while buffering and storing efficiently to the Cloud
     * native storage on the Cloud - Object, EBS
     * stateless virtual appliances using VMware Hypervisors
 * **File GW** - think of it like an NFS mount on top of an S3 bucket. Map data from file to objects. Bucket access through IAM role/policy. Once data is in S3 bucket you can access is directly using S3 native protocol or via the File GW using file protocol.
-* **Volume GW Stored** - primary data stored on-prem; async uploads to AWS;  point-in-time backups stored as EBS snapshots; up to 32 volumes, 16 TB each, 512 TB per GW capacity. Durable offsite backups! **Can't access this data via S3 API or console, has to  be accessed via Storage GW**.
-* **Volume GW Cached** - primary data stored in AWS; frequently accessed data cached on prem; point-in-time backups stored as EBS snapshots; up to 32 volumes, 32 TB each, 1 PB per GW capacity. Large data, but only subset is required by the app, hence cached and kept locally rest is all stored to AWS. **Can't access this data via S3 API or console, has to  be accessed via Storage GW**
+* **GW-Stored Volume** - primary data stored on-prem, kept local all the times but also async replicated to Cloud as a backup; point-in-time backups stored as EBS snapshots; up to 32 volumes, 16 TB each, 512 TB per GW capacity. Durable offsite backups! **Can't access this data via S3 API or console, has to  be accessed via Storage GW**.
+* **Volume GW Cached** - expand on-prem storage into S3. Primary data stored in AWS; frequently accessed data cached on prem; point-in-time backups stored as EBS snapshots; up to 32 volumes, 32 TB each, 1 PB per GW capacity. Large data, but only subset is required by the app, hence cached and kept locally rest is all stored to AWS. **Can't access this data via S3 API or console, has to  be accessed via Storage GW**
 * Can create new EBS volumes (and attach to EC2 instances) from Gateway-Stored volume because the backups are stored as EBS snapshots
 * AWS is used as a Secondary Data Center in both cases due to async backups of data on Cloud. If your on-prem appliance or entire DC is offline you can launch a new appliance and attach it to the Storage Gateway. You can also fallback to an EC2 instance on the Cloud.
-*  **Tape GW** enable you to keep your on-prem current tape software and process while the Tape GW can help start moving and storing that data on to Cloud more efficiently, and cost effectively. Store them on S3 as virtual tapes, from where they are archived into Glacier. Data is compressed in-transit and at-rest. The VTL (virtual tape libraries) interface lets you leverage your existing tape based backup application infrastructure to store data on virtual tape cartridges that you can create on your Tape GW on the Cloud. A GW can contain 1500 tapes (1PB) data. Virtual tapes appear in your gateway's VTL, a virtualized version of a physical tape library.
+*  **Tape GW** enable you to keep your on-prem current tape software and process while eliminating physical tapes by storing your data in the Cloud more efficiently, and cost effectively. Store them on S3 as virtual tapes, from where they are archived into Glacier. Data is compressed in-transit and at-rest. The VTL (virtual tape libraries) interface lets you leverage your existing tape based backup application infrastructure to store data on virtual tape cartridges that you can create on your Tape GW on the Cloud. A GW can contain 1500 tapes (1PB) data. Virtual tapes appear in your gateway's VTL, a virtualized version of a physical tape library.
