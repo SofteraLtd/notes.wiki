@@ -29,3 +29,9 @@
     * Persistent clusters run continuously so they do not lose data stored on instance-based HDFS. The instances (nodes) typically use EC2 instance store, so if /when a cluster is shutdown, instance storage is lost and the data does not persist. HDFS can also make use of EBS storage, trading in the cost effectiveness of instance storage fo the ability to shutdown a cluster w/o loosing data. 
     * Transient clusters are launched for a specific task, then terminate. They typically use EMRFS - an extension of HDFS that allows clusters to store data on S3, hence making data durable even for transient workloads (running cluster only when required is super cost efficient).
 * EMR is useful for big data analytics on a variety of use cases e.g. log processing, clickstream analysis, and genomics and life sciences.
+
+# Data Pipeline
+* For ETL batch processing, using pipeline flows. Can spin up EC2 instances, EMR clusters on the fly to boot and do processing and then shutdown.
+
+# Import/Export
+* **Snowball** is 0-cost Amazon Shippable storage appliance shipped to customers to transfer large amount so data 50-80TB to Amazon. 
