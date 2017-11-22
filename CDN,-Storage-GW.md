@@ -14,7 +14,8 @@
 * A better practice to invalidation is to use **versioning**. When using versioning the users always see the latest version and CloudFront expire old versions automatically.
 * CF can be used for **dynamic content** and also to front **more than one origin servers**! You can configure it to control which requests are served by which origin server.
 * **Cache behavior** lets you configure a variety of CloudFront functionalities based on URL path behaviours e.g. apply different behavior for dynamic content based on *.php path pattern. This way the dynamic content can be served from ELB/EC2 instances while the static is served from S3. 
-* **In many cases you may want to restrict access to content in CloudFront to only selected requestors, such as paid subscribers or to users in company network. You can do this using 
+* **how to use CF to serve private content** - In many cases you may want to restrict access to content in CloudFront to only selected requesters, such as paid subscribers or to users in company network. You can do this using 
+- **S3 Origin Access Identifiers**
 - **Signed URLS** that are only valid between certain times and optionally from certain IP addresses
 - **Signed Cookies** - Require authentication via public 
 ## When to use and when not!
