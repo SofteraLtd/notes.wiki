@@ -1,21 +1,25 @@
 * CDNs use DNS **geo-location** to determine the geographic location of each request for a web page o other content, then they serve that content from edge caching servers closest to that location instead of the original web server host.
 * In most cases using a CDN is completely transparent - end users simply experience better performance while the load on your original website is reduced.
 * **How it works** - When a user requests your content that you are serving with Cloudfront, the user is routed to the edge location with lowest latency (time delay), so content is delivered with the best possible performance. If the content is not currently in that edge location, CloudFront retrieves it from the origin server (S3/Webserver) with the definitive versions of your files.
+* It optimizes downloads by using geolocation to identify the geographical location of users, then serving and caching content at the edge location closes to each user to maximize performance.
+
 * Cloudfront works as an origin server for multiple other AWS services such as S3 buckets, S3 static sites, EC2, ELB, Route53 and can also front the non-AWS on-prem sites.
 * Support all content that can be served over HTTP and HTTPS. Can host **static assets** such as HTML files, images, JS, CSS files, audio and video files, software binaries etc. It can also serve **dynamic content**, hence it can actually be used to deliver your entire website!
 * Supports **media streaming** using both HTTP and RTMP
 * **Three core concepts** in CloudFront
-1. Distributions - you start by creating a distribution which provides you a unique domain name based on cloudfront.net TLD. To serve files from Cloudfront you need to use this DNS instead of your site's domain name. You can use this domain name as is or create a CNAME alias record in Route53 to use a more user-friendly DNS name in your own domain. The CNAME is auto redirected to your CloudFront distribution domain name.
-2. **Origins** - DNS domain name of the origin from where CloudFront can get the definitive version of your objects
+1. Distributions - you start by creating a distribution, you specify an origin and the type of distribution, and CF creates a new unique domain name for the distribution (based on '<random-no>'.cloudfront.net TLD). To serve files from Cloudfront you need to use this DNS instead of your site's domain name. You can use this domain name as is or create a CNAME alias record in Route53 to use a more user-friendly DNS name in your own domain. The CNAME is auto redirected to your CloudFront distribution domain name.
+2. **Origins** - DNS domain name of the origin from where CloudFront can get the definitive version of your objects. **Origins supported include S3 buckets or static S3 websites and HTTP servers located in E2 or in your own data center!**
 3. Cache Control - Once requested and served from an edge location, objects stay in the cache until they expire or are evicted to make room for more frequently requested content. By default, **objects expire after 24 hrs**. You can control / set the expiration either using **Cache-Control headers** set on the original server or you configure the min, max and default TTL for objects directly on CloudFront distribution you have created.
 * You can remove copies of an object from ALL CloudFront edge locations by calling the **invalidation** API call. This removed regardless of the expiration period set for that object.
 * A better practice to invalidation is to use **versioning**. When using versioning the users always see the latest version and CloudFront expire old versions automatically.
-* CF can be used for dynamic content and also to front more than one origin servers! You can configure it to control which requests are served by which origin server.
-* **Cache behavior** lets you configure a variety of CloudFront functionalities based on URL path patterns e.g. apply different behavior for dynamic content based on *.php path pattern. This way the dynamic content can be served from ELB/EC2 instances while the static is served from S3. 
+* CF can be used for **dynamic content** and also to front **more than one origin servers**! You can configure it to control which requests are served by which origin server.
+* **Cache behavior** lets you configure a variety of CloudFront functionalities based on URL path behaviours e.g. apply different behavior for dynamic content based on *.php path pattern. This way the dynamic content can be served from ELB/EC2 instances while the static is served from S3. 
 * **In many cases you may want to restrict access to content in CloudFront to only selected requestors, such as paid subscribers or to users in company network. You can do this using 
 - **Signed URLS** that are only valid between certain times and optionally from certain IP addresses
 - **Signed Cookies** - Require authentication via public 
-
+## When to use and when not!
+* Use for popular **static and dynamic content with geographically distributed user base**
+* Don't use when all users are at a single location or connecting through a corporate VPN
 
 # Storage Gateway
 * On prem virtual appliance to bring Cloud Storage to on-prem applications using familiar standard storage interfaces such as NFS (file), iSCSI (block).
