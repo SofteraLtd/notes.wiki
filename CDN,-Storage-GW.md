@@ -14,7 +14,7 @@
 * CF can be used for **dynamic content** and also to front **more than one origin servers**! You can configure it to control which requests are served by which origin server.
 * **Cache behavior** lets you configure a variety of CloudFront functionalities based on URL path behaviours e.g. apply different behavior for dynamic content based on *.php path pattern. This way the dynamic content can be served from ELB/EC2 instances while the static is served from S3. 
 * **how to use CF to serve private content** - In many cases you may want to restrict access to content in CloudFront to only selected requesters, such as paid subscribers or to users in company network. You can do this using 
-- **S3 Origin Access Identifiers**
+- **CloudFront Origin Access Identifiers** is a special identity that can be used to restrict access to an S3 bucket only to an Amazon CloudFront distribution. There are other ways also like, Signed URLs, Signed Cookies, and IAM bucket policy, but the **simplest most way** to ensure that only CloudFront has access to a bucket is this!
 - **Signed URLS** that are only valid between certain times and optionally from certain IP addresses
 - **Signed Cookies** - Require authentication via public 
 ## When to use and when not!
