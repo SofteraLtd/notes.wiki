@@ -7,6 +7,7 @@
 
 # AWS KMS and CloudHSM
 * Key management is the management cryptographic keys within a cryptosystem. This includes dealing with the **generation, exchange, storage, use and replacement** of keys
+* KMS uses **envelope encryption** to protect data. KMS creates a data key, encrypt it under a **Customer Master Key**, and returns **plaintext and encrypted versions of the data key** to you. You use the plaintext key to encrypt data and store the encrypted key alongside the encrypted data. You can retrieve the plaintext data key only if you have the encrypted data key and you have permission to use the corresponding master key.
 * **When to use KMS** - KMS is a managed service that makes it easy to create and control **symmetric encryption** keys used to encrypt your data. The keys can never be exported out of the KMS service and used to generate **Data keys** that are used to encrypt and decrypt your data.
 * **When to use CloudHMS** - Helps you meet corporate, contractual and regulatory compliance requirements for data security using **dedicated hardware security module appliances** within AWS Cloud.
 
