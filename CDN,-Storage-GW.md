@@ -2,7 +2,7 @@
 * In most cases using a CDN is completely transparent - end users simply experience better performance while the load on your original website is reduced.
 * **How it works** - When a user requests your content that you are serving with Cloudfront, the user is routed to the edge location with lowest latency (time delay), so content is delivered with the best possible performance. If the content is not currently in that edge location, CloudFront retrieves it from the origin server (S3/Webserver) with the definitive versions of your files.
 * It optimizes downloads by using geolocation to identify the geographical location of users, then serving and caching content at the edge location closes to each user to maximize performance.
-* Cloudfront works as an origin server for multiple other AWS services such as S3 buckets, S3 static sites, EC2, ELB, Route53 and can also front the non-AWS on-prem sites.
+* Cloudfront works as an origin server for multiple other AWS services such as S3 buckets, S3 static sites, EC2, ELB and can also front the non-AWS on-prem sites.
 * Support all content that can be served over HTTP and HTTPS. Can host **static assets** such as HTML files, images, JS, CSS files, audio and video files, software binaries etc. It can also serve **dynamic content**, hence it can actually be used to deliver your entire website!
 * Supports **media streaming** using both HTTP and RTMP
 * **Three core concepts** in CloudFront
