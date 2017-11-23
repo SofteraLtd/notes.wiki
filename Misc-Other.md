@@ -34,4 +34,8 @@
 * For ETL batch processing, using pipeline flows. Can spin up EC2 instances, EMR clusters on the fly to boot and do processing and then shutdown.
 
 # Import/Export
-* **Snowball** is 0-cost Amazon Shippable storage appliance shipped to customers to transfer large amount so data 50-80TB to Amazon. 
+* **Snowball** is 0-cost Amazon Shippable storage appliance shipped to customers to transfer large amount so data 50-80TB to Amazon. Xfer to and from your on-prem storage and to/from S3.
+* AWS Import/Export disk is another alternative where customers can send their own disks for copying data and AWS will transfer and return the disks. Xfer data into S and EBS, and export out from S3 only.
+
+# OpsWorks
+* Is a configuration management service
