@@ -88,7 +88,7 @@
     * **STS** - Security Token Service is the magic glue for Federation that **links the AWS Role with a Federated Role**. Web service to provide temp and limited-privilege credentials. The STS is used for external identities as well as leveraged by EC2 to assume a role, get temp access keys via STS (no need to have service accounts (static users) defined!
     * **Sessions** - the STS create time limited keys they expire after a while. The duration of these keys define the session
 
-# STS
+## STS
 * Magic behind **Roles** that
     * Provides temp access to AWS resources for applications installed in EC2 instances
     * Allows external users to use AWS resources and services
@@ -99,7 +99,14 @@
 * STS Action APIs
     * **AssumeRole** this typically is used with Corporate Identity (Active Directory). Used for **cross-account** access and federation. One advantage is that **MFA** is supported. Security credentials will range from 15 mins to 1 hr. Default is 1 hr. Request new credentials after the expiry.
     * **AssumeRoleWithWebIdentity** with Amazon, Google etc. Same idea as AssumeRole but for users authenticated using Web Identity providers. Any user who passes the web identity token can make this API call. **MFA is not** supported. Like AssumeRole the credential lifetime varies from 15 mins to 1hr.
-    * **GetFederationToken** for temp access to **non-AWS federated** user. Only IAM user or root account can make this API call. Not for Active Directory. Non-AWS here means non-AWS in this account. MFA is not supported. A typical use is in a proxy application that gets temporary security credentials on behalf of distributed applications inside a corporate network. More http://docs.aws.amazon.com/STS/latest/APIReference/API_GetFederationToken.html
+    * **GetFederationToken** for temp access to **non-AWS federated** user. Only IAM user or root account can make this API call. Not for Active Directory. Non-AWS here means non-AWS in this account. MFA is not supported. A typical use is in a proxy application that gets temporary security credentials on behalf of distributed applications inside a corporate network. [More](http://docs.aws.amazon.com/STS/latest/APIReference/API_GetFederationToken.html)
+
+## SAML
+* Open standard used by many identity providers (even AD supports it)
+* Simplifies Federation
+* Use cases
+    * Web-based SSO to AWS Management Console
+    * Federated access to user or app to make various AWS API calls
 
 # Auditing
 > Who, Which Resource accessed, Action Taken, When and Where, and What Result/Outcome of that action?
