@@ -69,6 +69,27 @@
 > aws s3 ls s3://'bucket name'
 * You can copy any image files locally and just reference them locally from your website
 
+# Federation
+* Allows **external identities** secured access to resources in an AWS account **without having to create IAM users**
+* A variety of identity providers supported - **two categories**
+    * Social identities such as **Facebook, Google, Amazon and OpenID Connect** (**mostly for Mobile apps/users**). OpenID is used heavily by firms like Salesforce. 
+    * Corporate identities from AD 
+* Benefits
+    * Single Sign On
+    * Improve security by minimizing the users need to maintain
+    * Simplified admin and management, password policy enforcement etc
+* Protocols available include/supported are
+    * SAML 2.0
+    * AWS Directory Connector (for AD)
+    * Custom Federation Proxy (for LDAP and other providers that are not natively supported by AWS Directory Service)
+* For this to work you need 
+    * Policies - what they can and can't do
+    * Roles - provide temp security credentials without defining an IAM user. Role can be assumed by another user/service. No static credentials
+    * **STS** - Security Token Service is the magic glue for Federation that **links the AWS Role with a Federated Role**. Web service to provide temp and limited-privilege credentials. The STS is used for external identities as well as leveraged by EC2 to assume a role, get temp access keys via STS (no need to have service accounts (static users) defined!
+    * **Sessions** - the STS create time limited keys they expire after a while. The duration of these keys define the session
+
+
+
 # Auditing
 > Who, Which Resource accessed, Action Taken, When and Where, and What Result/Outcome of that action?
 * Help maintain individual accountability
