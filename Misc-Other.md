@@ -1,9 +1,30 @@
 # AWS Directory Service
 * Managed service designed to reduce identity management tasks. 
-* AWS Dir service comes in 3 flavours:
-1. Dir Service for Microsoft Active Directory (EE) is a **managed Microsoft Active Directory hosted on AWS cloud**. This is **recommended to use for 5000+ users accounts**. Comes with additional Active Directory functionality that makes integration with AWS services easy.
-2. Simple AD is a **Microsoft Active Directory compatible** directory service from AWS, built on Samba 4. This is ideal to start with specially if the org size is smaller (<5k) and don't require the MS AD advance features. Great for running a mix of Linux and Windows instances running on AWS Cloud and managing their identity via simple AD. **Note**: you **can't setup trust relationships** between Simple AD and other Active Directory domains.
-3. AD Connector is a proxy service for connecting your on-prem Microsoft AD to the AWS Cloud without requiring complex directory syncing and complex federation etc. Use this if you have an existing on-prem MS AD.
+* AWS Dir service comes in **3 sub offerings**
+    * **Simple AD**
+    * **AWS Directory Service for Microsoft Active Directory (Enterprise Edition)**
+    * **AD Connector**
+1. Dir Service for Microsoft Active Directory (EE) is a **managed Microsoft Active Directory hosted on AWS cloud**. 
+    * **Recommended to use for 5000+ users accounts**
+    * Great for setting up trust relation between AWS directory and company directory
+    * Comes with additional Active Directory functionality that makes integration with AWS services easy.
+    * Can't use with NAT (network address translation)
+    * All users/groups will be replicated out to the Cloud 
+2. Simple AD is a **Microsoft Active Directory compatible** directory service from AWS, built on **Samba 4** (a common Linux platform for integrating with Active Directory). 
+    * Ideal for small businesses to start with specially if the org size is smaller (<5k users) and don't require the MS AD advance features. 
+    *  Great for running a mix of Linux and Windows instances running on AWS Cloud and managing their identity via simple AD. **Note**: you **can't setup trust relationships** between Simple AD and other Active Directory domains.
+    * Supports common features like user accounts, groups, adding EC2 instances to domain, group policies, etc. 
+    * Completely managed by AWS with point in time recovery by taking automated snapshots
+    * Pros: cheapest option; simple to use for small to medium businesses
+    * Cons: No trust support between Simple AD and other AD domains i.e. it's standlone, can't be integrated/linked to AD; Dynamic DNS updates are not supported; extension of schema not supported; MFA is not supported; secure LDAPS is not supported
+3. AD Connector is a proxy service for connecting your on-prem Microsoft AD to the AWS Cloud without requiring complex directory syncing and complex federation etc. **Use this if you have an existing on-prem MS AD**.
+    * Eliminates the complexit of syncing directories
+    * Eliminates the need to maintain federation between AD forests
+    * Administrators continue to manage accounts using the same procedure
+    * Support MFA with RADIUS
+    * Cons: Requires AD 2003 version or higher
+    * Need VPN or Direct Connect because authentication gets redirected to on-prem AD
+    * Does not support LDAP over SSL (LDAPS)
 
 # AWS KMS and CloudHSM
 * Key management is the management cryptographic keys within a cryptosystem. This includes dealing with the **generation, exchange, storage, use and replacement** of keys
