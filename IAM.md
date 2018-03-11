@@ -90,9 +90,14 @@
 
 ## STS
 * Magic behind **Roles** that
-    * Provides temp access to AWS resources for applications installed in EC2 instances
-    * Allows external users to use AWS resources and services
-    * Provide Cross-account access
+    * Provides temp access to AWS resources
+    * Users come from 3 sources:
+    1. Federation (typically Active Directory):
+        * Uses SAML
+        * Grants temp access based off users AD credentials
+        * Single sign on using the AWS console w/o assigning IAM credentials
+    2. Federation with Mobile Apps - using Facebook, Google, Amazon or other Open ID providers to login
+    3. Cross account access between AWS accounts
 * How to access (programmatically)
     * API calls
     * or via AWS SDKs
