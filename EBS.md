@@ -7,4 +7,4 @@
 * To move an EC2 volume from one AZ/Region to another, take a snap or an image of it, then copy it to the new AZ / Region.
 * Snapshots of encrypted volumes are encrypted automatically. Also Volumes created from enc snaps are encrypted as well
 * You can not share enc snaps with others or make them public, can only do if they are unencrypted
-
+* Can't mount an EBS vol to 2 EC2 instances at the same time.
