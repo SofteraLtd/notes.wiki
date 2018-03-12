@@ -1,3 +1,4 @@
+# EBS
 * EBS and EC2 are in the same AZ
 * Can modify the EBS volume on the fly w/o outage. (Can't modify the Magnetic volume!). You can change the size and storage type on the fly!
 * To move an EBS volume from one AZ to another you need to create a snapshot first. You can create a new volume from the snapshot in a new AZ.
@@ -8,3 +9,8 @@
 * Snapshots of encrypted volumes are encrypted automatically. Also Volumes created from enc snaps are encrypted as well
 * You can not share enc snaps with others or make them public, can only do if they are unencrypted
 * Can't mount an EBS vol to 2 EC2 instances at the same time.
+
+# EFS
+* Now in exam! 
+* Allows multiple EC2 instances to connect to it. Use case is that of a file server
+* It's block level storage but it is concurrent, highly available like S3
