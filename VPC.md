@@ -87,8 +87,10 @@ d) Specify one or more route tables to control the routing of traffic between yo
 * The VPC default SG **allows communication between all resources within the SG**, allows all outbound traffic, and denies all other traffic.
 * You may change the rules for the default SG but you **may not delete* the default SG.
 ### Exam focus:
-* You can create up to 500 SG for each VPC
-* You can add up to 50 inbound and 50 outbound rules to each SG. If you need to apply more than 100 rules to an instance, you can associate up to five SGs with each network interface.
+* Changes to SG are **immediate**
+* You can remove the default outbound rule, the traffic will still flow for all inbound rules as SG are stateful.
+* You can have multiple SGs attached to an EC2 instance. No conflicts there since there are no denies, only allow rules. All are aggregated together and applied.
+* You can not block a specific IP address using SG, instead use Network ACLs
 * You can specify **allow rules**, but no deny rules. This is an **important difference between SG and ACLs**.
 * You can specify separate rules for inbound and outbound traffic.
 * By default no inbound traffic is allowed until you allow inbound rules to the SG. (Default SG has an explicit rule that allows instances to communicate within the SG). 
@@ -96,6 +98,8 @@ d) Specify one or more route tables to control the routing of traffic between yo
 * SGs are stateful. This means that responses to allowed inbound traffic are allowed to flow outbound regardless of outbound rules and vice versa. **This is an important difference between SG and ACLs**.
 * Instances associated with the same SG can't talk to each other unless you add rules allowing it (exception: the default security group has these rules by default).
 * You can change the SGs with which an instance is associated after launch and the changes will take effect immediately.
+* You can create up to 500 SG for each VPC
+* You can add up to 50 inbound and 50 outbound rules to each SG. If you need to apply more than 100 rules to an instance, you can associate up to five SGs with each network interface.
 
 ## Network ACLs
 * A network ACL is another layer of security that acts as a **stateless firewall** on a **subnet level**.
@@ -138,5 +142,4 @@ a) Configure the route table associated with the private subnet to direct Intern
 * VPG supports both dynamic routing with BGP and static routing.
 * The VPN connection consists of two tunnels for higher availability to the VPC.
  
-
 
