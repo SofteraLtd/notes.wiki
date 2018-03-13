@@ -1,3 +1,7 @@
+* Overlaps with Solution Architect Associate 
+* DynamoDB is covered in-depth
+* Application Integration, Analytics and S3 sections
+
 # EBS
 * EBS and EC2 are in the same AZ
 * Can modify the EBS volume on the fly w/o outage. (Can't modify the Magnetic volume!). You can change the size and storage type on the fly!
