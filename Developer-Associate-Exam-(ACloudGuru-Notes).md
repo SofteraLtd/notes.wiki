@@ -21,3 +21,12 @@
 * Now in exam! 
 * Allows multiple EC2 instances to connect to it. Use case is that of a file server
 * It's block level storage but it is concurrent, highly available like S3
+
+# CLI
+* https://docs.aws.amazon.com/cli/latest/reference/ec2/
+* *commands* important for exam:
+    * describe-instances
+    * describe-images
+    * run-instances (to create a new instance)
+    * terminate-instances
+    * start-instances (start a stopped instance)
