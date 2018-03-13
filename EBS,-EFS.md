@@ -9,6 +9,9 @@
 * Snapshots of encrypted volumes are encrypted automatically. Also Volumes created from enc snaps are encrypted as well
 * You can not share enc snaps with others or make them public, can only do if they are unencrypted
 * Can't mount an EBS vol to 2 EC2 instances at the same time.
+* On an EBS backed instance the default action is for the root EBS volume to be deleted when the instance is terminated. You can disable it though. Any additional volumes attached won't be deleted by default with termination. You must go and manually delete them.
+* EBS root volumes of DEFAULT AMIs provided by Amazon cannot be encrypted. However you can use third part tools like bit locker to encrypt that root volume or you can use your own AMIs and when you create them at that time you have the option to encrypt the root volume.
+
 
 # EFS
 * Now in exam! 
