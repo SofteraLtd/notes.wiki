@@ -30,3 +30,31 @@
     * run-instances (to create a new instance)
     * terminate-instances
     * start-instances (start a stopped instance)
+
+# Lambda
+* Know various types of AWS services that can trigger a Lambda function e.g. API Gateway
+`AWS IoT`
+`Alexa Skills Kit`
+`Alexa Smart Home`
+`CloudWatch Events`
+`CloudWatch Logs`
+`CodeCommit`
+`Cognito Sync Trigger`
+`DynamoDB`
+`Kinesis`
+`S3`
+`SNS `
+* Lambda is an event driven compute service
+* Multiple concurrent triggers will result in multiple concurrent invocations of Lambda functions (scales out well)
+* Million free invocations per month. 0.20 dollar per 1 million requests thereafter. Highly disruptive tech as far as cost is concerned!
+* Node JS, Java, Python and C# are supported langs
+* Function has a **max exec duration of 5 mins**. If your fun is taking longer then you need to break it down into multiple functions
+* Provides continuous scaling (scales instantly)
+* Amazon Alexa is on Lambda. Every time you speak to Alexa it responds by a Lambda function
+* Lambda scales out not up automatically
+* Lambda functions are independent, 1 event = 1 function
+* Lambda is serverless
+* Know what services are serverless - S3, DynamoDB, API GW, Lambda etc. EC2 is not server less as you are managing instances
+* Lambda functions can trigger other lambdas
+* X-ray helps debug them
+
