@@ -58,3 +58,8 @@
 * Lambda functions can trigger other lambdas
 * X-ray helps debug them
 
+## Instance Metadata
+* curl http://169.254.169.254/latest/meta-data/
+* curl http://169.254.169.254/latest/meta-data/public-ipv4
+* curl http://169.254.169.254/latest/user-data/
+
