@@ -63,3 +63,7 @@
 * curl http://169.254.169.254/latest/meta-data/public-ipv4
 * curl http://169.254.169.254/latest/user-data/
 
+## Load Balancer
+* ALB (layer 7) are still new, exam uses only ELB (layer 4, routing decisions at TCP layer)
+* Check FAQs for Classic LB for going into exam
+
