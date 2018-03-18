@@ -110,4 +110,27 @@
 * Roles are universal
 * EFS has read-after-write consistency like S3
 
+## S3
+* understand the format of the bucket names, e.g. https://s3-eu-west-1.amazonaws.com/premierhousewares.com
+* When you upload a file to s3, you get a HTTP 200 status code if the upload was successful
+* Data consistency model for s3
+    * Read after Write consistency for PUTS of new objects. You can immediately read an object after it's being written 
+    * Eventual consistency for overwrite PUTS and DELETES (can take some time to propagate)
+    * Updates to S3 are atomic that means you either get the new object or old (eventually consistent), but not partial or corrupted data
+* S3 is object store. Objects are made of 
+    * Key (the name of the object). Some random salt added as a suffix to names would give better performance otherwise all similar file names will end up in the same place in S3 causing performance bottlenecks.
+    * Value (the actual data, which is a sequence of bytes)
+    * Version ID
+    * Metadata (Last updated, Date uploaded etc)
+    * Subresources (ACL Object or Bucket level, Torrent)
+* 11 9s durability, and 99.99% availability. Design duo sustain a loos of 2 facilities concurrently
+* S3-IA - Lower fee than S3 standard but you are charged a retrieval fee. Stuff you need once a month, a year etc
+* S3-RR - 99.99 durability and availability, for generated data like thumbnails
+* Glacier independent archival, extremely low cost. Tight;y integrates with S3. 3-5 hrs retrieval time
+* Charges for S3:
+    * for Storage
+    * for # of Requests
+    * Storage Management Pricing (add tags on objects, the # of tags are charged)
+    * Data Transfer Pricing (moving data within S3 replicating from a region to another)
+    * Transfer Acceleration - Leveraging the AWS CDN to upload to S3 buckets. CDN use fast network connections. Users upload to the nearest CDN endpoint and from there it leverages the CDN network to route data to the S3 bucket in a particular region. Can enhanced significantly for long distanced uploads.
 
