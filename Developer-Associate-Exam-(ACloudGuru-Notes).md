@@ -107,6 +107,7 @@
 * With CloudWatch you can create Dashboards (awesome dashboards to monitor AWS env), Alarms (notify on thresholds), Events (respond to state changes), and Logs (aggregate and monitor logs)
 * Roles are much more secure and easy to manage than managing keys
 * Can be assigned to instances after they are provisioned
-
+* Roles are universal
+* EFS has read-after-write consistency like S3
 
 
