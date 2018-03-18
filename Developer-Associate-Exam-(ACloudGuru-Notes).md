@@ -65,5 +65,48 @@
 
 ## Load Balancer
 * ALB (layer 7) are still new, exam uses only ELB (layer 4, routing decisions at TCP layer)
-* Check FAQs for Classic LB for going into exam
+* Check **FAQs for Classic LB and EC2** prior to going into exam
+
+## SDKs
+* https://aws.amazon.com/tools
+* Need to know the SDKs supported/available
+
+## EC2 Exam Tips
+* Need to know the different pricing models for
+    * OnDemand
+    * Reserved
+    * Spot
+    * Dedicated Hosts
+* A scenario will be given where you have to pick the right model that's most cost efficient
+* Spot instances terminated by you you still be paid for the full hour, however if Amazon terminates it then that hour is free
+* EC2 Instance Types DrMcGiftPX
+* EBS:
+    * SSD General Purpose up to 10k IOPS
+    * SSD Provisioned IOPS for more than 10k IOPS (up to 20k IOPS per volume)
+    * HDD throughput optimised ST1 for sequential writes, for data warehousing, transaction logging
+    * HDD Cold SC1 less frequently accessed data (file servers). ST1 and SC1 can't be boot vols
+    * HDD Magnetic standard, cheap infrequently accessed storage (can be boot volume)
+* Can't mount EBS on multiple VMs - use EFS!
+* Termination protection is off by default you have to turn it on
+* On EBS the default action is that Root vol is terminated with the instance
+* Root vols can not be encrypted, you need a 3rd party tool to encrypt them, however additional vols can be encrypted
+* Snapshots exist on S3 - they are point in time copies and are incremental.
+* Can't share encrypted snapshots!
+* To create a snapshot of an EC2 instance using it as a root volume, you should **stop the instance first**
+* Instance store volumes are called Ephemeral storage. You loose data after instance Stop, Termination or Crash. Reboot is OK
+* You can avoid EBS root volume not terminating by a checkbox option. Not possible with the instance stores
+* How to take a snapshot of a RAID array - problem: Take a snapshot, the snapshot excludes data help in the cache by applications and the OS. This tends not to matter on a single volume, but using multiple volumes in a RAID array, this can be a problem due to interdependencies of the array.
+* Solution is to take Application Consistent Snapshot. How to do this:
+    * Stop the app from writing to disk
+    * Flush all caches to the disk
+    * The easiest way to do this is to shutdown the associated EC2 instance and take a snapshot after that.
+* AMIs are regional. You can only launch an AMI from the region it is stored in, however you can copy them to other regions using Console, command line or API.
+* Standard Monitoring is 5 mins
+* Detailed monitoring is 1 min
+* Cloud watch is for performance monitoring - not to be confused with cloud trail which is for auditing.
+* With CloudWatch you can create Dashboards (awesome dashboards to monitor AWS env), Alarms (notify on thresholds), Events (respond to state changes), and Logs (aggregate and monitor logs)
+* Roles are much more secure and easy to manage than managing keys
+* Can be assigned to instances after they are provisioned
+
+
 
