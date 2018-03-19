@@ -117,8 +117,8 @@
     * Read after Write consistency for PUTS of new objects. You can immediately read an object after it's being written 
     * Eventual consistency for overwrite PUTS and DELETES (can take some time to propagate)
     * Updates to S3 are atomic that means you either get the new object or old (eventually consistent), but not partial or corrupted data
-* S3 is object store. Objects are made of 
-    * Key (the name of the object). Some random salt added as a suffix to names would give better performance otherwise all similar file names will end up in the same place in S3 causing performance bottlenecks.
+* S3 is object store. Objects are made of:
+    * Key (the name of the object). Names are lexigraphical i.e. stored in alphabetical order in S3 facilities, so some random salt added as a suffix to names would give better performance otherwise all similar/alike file names will end up in the same place in S3 causing performance bottlenecks.
     * Value (the actual data, which is a sequence of bytes)
     * Version ID
     * Metadata (Last updated, Date uploaded etc)
@@ -133,4 +133,6 @@
     * Storage Management Pricing (add tags on objects, the # of tags are charged)
     * Data Transfer Pricing (moving data within S3 replicating from a region to another)
     * Transfer Acceleration - Leveraging the AWS CDN to upload to S3 buckets. CDN use fast network connections. Users upload to the nearest CDN endpoint and from there it leverages the CDN network to route data to the S3 bucket in a particular region. Can enhanced significantly for long distanced uploads.
-
+* Has universal namespace that means the bucket names must be unique globally
+* Unlimited storage with object size ranges from 0bytes to 5TB
+* **Read S3 FAQ before exam**
