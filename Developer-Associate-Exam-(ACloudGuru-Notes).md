@@ -121,7 +121,7 @@
     * Key (the name of the object). Names are lexigraphical i.e. stored in alphabetical order in S3 facilities, so some random salt added as a suffix to names would give better performance otherwise all similar/alike file names will end up in the same place in S3 causing performance bottlenecks.
     * Value (the actual data, which is a sequence of bytes)
     * Version ID
-    * Metadata (Last updated, Date uploaded etc)
+    * Metadata (Content type, Last updated, Date uploaded etc)
     * Subresources (ACL Object or Bucket level, Torrent)
 * 11 9s durability, and 99.99% availability. Design duo sustain a loos of 2 facilities concurrently
 * S3-IA - Lower fee than S3 standard but you are charged a retrieval fee. Stuff you need once a month, a year etc
@@ -136,3 +136,4 @@
 * Has a universal namespace that means the bucket names must be unique globally. The S3 console also shows Global in the region. The actual Buckets are in regions where you've create them but you see them all in one place in the console!
 * Unlimited storage with object size ranges from 0bytes to 5TB
 * **Read S3 FAQ before exam**
+* Can have bucket level and or object level tags. Objects don't inherit bucket tags.
