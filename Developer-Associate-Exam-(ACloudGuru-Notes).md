@@ -137,3 +137,4 @@
 * Unlimited storage with object size ranges from 0bytes to 5TB
 * **Read S3 FAQ before exam**
 * Can have bucket level and or object level tags. Objects don't inherit bucket tags.
+* 3 types of server side encryption and client side enc supported
