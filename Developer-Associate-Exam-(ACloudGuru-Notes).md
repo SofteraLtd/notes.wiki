@@ -133,6 +133,6 @@
     * Storage Management Pricing (add tags on objects, the # of tags are charged)
     * Data Transfer Pricing (moving data within S3 replicating from a region to another)
     * Transfer Acceleration - Leveraging the AWS CDN to upload to S3 buckets. CDN use fast network connections. Users upload to the nearest CDN endpoint and from there it leverages the CDN network to route data to the S3 bucket in a particular region. Can enhanced significantly for long distanced uploads.
-* Has a universal namespace that means the bucket names must be unique globally. The S3 console also shows Global in the region. The Buckets can be in different regions where you create them but you see them all in one place on the console!
+* Has a universal namespace that means the bucket names must be unique globally. The S3 console also shows Global in the region. The actual Buckets are in regions where you've create them but you see them all in one place in the console!
 * Unlimited storage with object size ranges from 0bytes to 5TB
 * **Read S3 FAQ before exam**
