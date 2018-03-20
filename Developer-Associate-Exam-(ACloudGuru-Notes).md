@@ -138,3 +138,17 @@
 * **Read S3 FAQ before exam**
 * Can have bucket level and or object level tags. Objects don't inherit bucket tags.
 * 3 types of server side encryption and client side enc supported
+
+## S3 Static Web Hosting
+* For Route53 managed domains like softer.io the bucket name should just be softera
+* S3 website URL is different from S3 (resource) URL. It is a common test q. Example: http://softera.s3-website-eu-west-1.amazonaws.com - bucketname.s3-website-region.amazonaws.com
+* CORS for javascript in one S3 site to access another resource in S3 site or elsewhere. CORS config is configurable on the bucket that is being called to.
+
+## S3 Lifecycle Management Exam Tips
+* Lifecycles can be used in conjunction with Versioning
+* Can be applied to current versions and previous versions
+* Following actions can be done:
+    * Transition to the Standard IA storage class (**128KB min size and 30 days after the creation date**)
+    * Archive to the Glacier storage class (**30 days after IA**, if relevant - Standard to Glacier has no min days restriction, only from std to ia and ia to glacier has 30 days min in each class prior to transitioning)
+    * can also use lifecycle mgt to permanently delete objects
+
