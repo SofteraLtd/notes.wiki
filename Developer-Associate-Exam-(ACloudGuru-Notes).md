@@ -167,6 +167,15 @@
 * Delete is replicated as the delete markers are replicated, however, deleting a delete marker isn't
 * Deleting individual versions aren't replicated so you have to repeat the step on other region
 
+## S3 Security
+* Bucket Policy is bucket wide permissions 
+* ACL is fine grained permissions for objects e.g. you can make public an object in private bucket
+* by default everything is private
+* Two types of Ecryption
+    * In transit with SSL/TLS
+    * At rest, using Server-side Encryption
+
+
 ## CDN
 * Edge Location is where the content is cached - over 54 of them all over the world!
 * Origin - this is the origin of all the files that CDN will distribute. This I can be ithet an S3 bucket, EC2 instance, ELB or R53
@@ -180,3 +189,5 @@
 * You can clear cached objects, although you are charged for this
 * You can invalidate objects, e.g. you have put a sensitive object out there that you want to remove from the CDN, before TTL expires, use invalidate. It will also cost you to do this.
 * CDN can also be PUT / POST and Delete not just the GET. So people can upload content to the edge locations!
+* You can whitelist or blacklist countries for CDN
+
