@@ -157,4 +157,12 @@
 * Great backup tool
 * Once enabled can't be disabled only can suspend
 * Integrates with lifecycle rules
-* MFA can be used to additionally protect deletes 
+* MFA can be used to additionally protect deletes
+
+## S3 Cross Region Replication
+* Versioning must be enabled on both source and detonation buckets to to CRR
+* Regions must be unique
+* Existing files are not replicated automatically when you switch CRR. All new files and updated files will be replicated.
+* Can't replicate to multiple buckets
+* Delete markers are replicated, however, deleting a delete marker isn't
+* Deleting individual versions aren't replicated so you have to repeat the step on other region
