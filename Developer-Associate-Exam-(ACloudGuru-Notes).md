@@ -166,3 +166,15 @@
 * Can't replicate to multiple buckets or daisy chaining at the moment i.e. CRR to one bucket which then CRR to another
 * Delete is replicated as the delete markers are replicated, however, deleting a delete marker isn't
 * Deleting individual versions aren't replicated so you have to repeat the step on other region
+
+## CDN
+* Edge Location is where the content is cached - over 54 of them all over the world!
+* Origin - this is the origin of all the files that CDN will distribute. This I can be ithet an S3 bucket, EC2 instance, ELB or R53
+* Distribution - the name given to the CDN which consists of a collection of Edge Locations.
+    * Web Distribution typically used for Websites
+    * RTMP - used for Media Streaming
+
+* Edge locations are not just READ only, you can write to them too, i.e. you can put an object to them
+* Objects are cached for the life of the TTL ( you set TTL on objects)
+* You can clear cached objects, although you are charged for this
+
