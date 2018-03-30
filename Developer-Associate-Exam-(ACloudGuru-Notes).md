@@ -171,10 +171,12 @@
 * Edge Location is where the content is cached - over 54 of them all over the world!
 * Origin - this is the origin of all the files that CDN will distribute. This I can be ithet an S3 bucket, EC2 instance, ELB or R53
 * Distribution - the name given to the CDN which consists of a collection of Edge Locations.
-    * Web Distribution typically used for Websites
-    * RTMP - used for Media Streaming
+* **Two different types of distributions**:
+    * Web Distribution typically used for Websites (.html, php, css and graphics files)
+    * RTMP - used for Media Streaming (adobe flash media server's protocol for streaming videos)
 
 * Edge locations are not just READ only, you can write to them too, i.e. you can put an object to them
 * Objects are cached for the life of the TTL ( you set TTL on objects)
 * You can clear cached objects, although you are charged for this
-
+* You can invalidate objects, e.g. you have put a sensitive object out there that you want to remove from the CDN, before TTL expires, use invalidate. It will also cost you to do this.
+* CDN can also be PUT / POST and Delete not just the GET. So people can upload content to the edge locations!
