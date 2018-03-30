@@ -152,3 +152,9 @@
     * Archive to the Glacier storage class (**30 days after IA**, if relevant - Standard to Glacier has no min days restriction, only from std to ia and ia to glacier has 30 days min in each class prior to transitioning)
     * can also use lifecycle mgt to permanently delete objects
 
+## S3 Versioning Tips
+* Stores all versions of an object including all writes and even deletes are backed-up
+* Great backup tool
+* Once enabled can't be disabled only can suspend
+* Integrates with lifecycle rules
+* MFA can be used to additionally protect deletes 
