@@ -197,3 +197,20 @@
 * You can invalidate objects, e.g. you have put a sensitive object out there that you want to remove from the CDN, before TTL expires, use invalidate. It will also cost you to do this.
 * CDN can also be PUT / POST and Delete not just the GET. So people can upload content to the edge locations!
 * You can whitelist or blacklist countries for CDN
+
+## Storage Gateway
+* Can be deployed on-prem or as an EC2 instance to backup your EC2 based infra
+* Can schedule snapshots
+* Can use it with Direct Connect
+* Can implement bandwidth throttling like during peak hours to avoid taking down too much network bandwidth at peak office times etc
+* **File GW** provided a virtual file server that seemlessly store files in the Cloud while providing a traditional NFS protocol based interface to the on-prem applications hence the apps can work without any modification. Most recently used data is cached locally for low latency access. The GW optimises and securely transfer the data between your DC and Amazon.
+* **Gateway Cached Volume** is where you store your primary data in S3 and retain frequently used locally as cache. The data is stored using blocks. In the cached volume mode, your data is stored in Amazon S3 and a cache of the frequently accessed data is maintained locally by the gateway. With this mode, you can achieve cost savings on primary storage, and minimize the need to scale your storage on-premises, while retaining low-latency access to your most used data.
+* **Gateway Stored Volume** is where entire data is on-prem as low latency access is required on the entire dataset however an async backup to Cloud is also desirable. 
+* **GW VTL** allows you to get rid of your entire tape libs infrastructure. You can have a limitless collection of virtual tapes. Each virtual tape can be stored in a **Virtual Tape Library backed by Amazon S3** or stored in a **Virtual Tape Shelf backed by Amazon Glacier**. (depending upon your retrieval times RTO)
+
+### Sizes
+* File GW - unlimited size due to S3 however the max file size is 5TB
+* GW Cached Vols - Each Vol can store up to 32TB and 32 Vols are supported this giving you up to 1PB (32 x 32) of data
+* GW Stored Vols - Each volume can store up to 16TB, 32 Vols supported thus a total data storage size is 500TB
+* GW VTL - VTL on S3 can have 1500 tapes which is about 1PB in storage size. Virtual Tape Glacier has **unlimited** tapes.
+
