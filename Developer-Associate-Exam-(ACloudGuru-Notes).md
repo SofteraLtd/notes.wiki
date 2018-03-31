@@ -215,3 +215,10 @@
 * GW Cached Vols - Each Vol can store up to 32TB and 32 Vols are supported this giving you up to 1PB (32 x 32) of data
 * GW Stored Vols - Each volume can store up to 16TB, 32 Vols supported thus a total data storage size is 500TB
 * GW VTL - VTL on S3 can have 1500 tapes which is about 1PB in storage size. Virtual Tape Glacier has **unlimited** tapes.
+
+## Snowball
+* Legacy used to be Import/Export disks which caused a whole sorts of issues as people would send their own which were difficult to manage of AWS. Import/Export still available although legacy and no refs on Console.
+* Snowball is a petabyte scale data transport solution. It's a tamper resistant brief-case size appliance for moving large amounts of data and sending to AWS.
+* Snowball can Import to S3 and Export from S3
+* Snowball Edge is similar but also comes with the Compute capability such as Lambdas to execute and collect data at source, store it in Snowball.
+* Snowmobile is a massive exabytes level of data. 100PB of data, order a few of them to do exabytes, complete data centre migration
