@@ -168,12 +168,19 @@
 * Deleting individual versions aren't replicated so you have to repeat the step on other region
 
 ## S3 Security
-* Bucket Policy is bucket wide permissions 
-* ACL is fine grained permissions for objects e.g. you can make public an object in private bucket
+* **Bucket Policy** is for bucket wide permissions 
+* **ACL** is for fine grained permissions on objects e.g. you can make public an object in a private bucket
 * by default everything is private
-* Two types of Ecryption
-    * In transit with SSL/TLS
-    * At rest, using Server-side Encryption
+* **S3 access logs** can be enabled on a bucket which log all requests to an s3 bucket.
+
+* Expected to know the **4 different types** of Encryption for S3
+* In transit with SSL/TLS
+* At rest, using Server-side Encryption or Client-side encryption
+* Server side - 3 different types:
+    * S3 Managed Keys - **SSE-S3**. Where each object is encrypted using a unique key employing strong multi-factored encryption and as an additional safeguard Amazon actually encrypt the key itself using a master key and they regularly rotate that master key. Amazon handles all the keys for you and its AES 256 bit. It's the most common one and this is what's used when you hit the encryption checkbox on S3 console under a bucket.
+    * The next one is Server Side Encryption using KMS - **SSE-KMS**. Basically KMS is Key Management service. Very similar to the above but comes with some additional benefits and also additional charges as well. There are separate permissions for the use of an envelope key. The envelope key is simply the key that protects your data's encryption key. That provides added protection to unauthorised access to your objects in S3. The other main advantage is that it provides you an audit trail of when keys are used and who is using it. Also has the option to create and manage the encryption keys yourself or use the default key unique to you for your region.
+    * Customer provided keys **SSE-C**. You manage the enc keys and Amazon manages the encryption and decryption using your keys that you manage.
+* Client side encryption where you encrypt the data at your end, and then you upload that on S3
 
 
 ## CDN
@@ -190,4 +197,3 @@
 * You can invalidate objects, e.g. you have put a sensitive object out there that you want to remove from the CDN, before TTL expires, use invalidate. It will also cost you to do this.
 * CDN can also be PUT / POST and Delete not just the GET. So people can upload content to the edge locations!
 * You can whitelist or blacklist countries for CDN
-
