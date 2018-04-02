@@ -301,4 +301,12 @@
 * $0.50 per million requests thereafter
 * A single request can have from 1 to 10 messages, up to a max total payload of 256KB.
 * Each 64KB 'chunk' of payload is billed as 1 request, so although you may be making a single API  call for 256KB payload, it will be billed as 4 requests
- 
+
+### SQS Exam Tips
+* SQS messages can be delivered multiple times and in any order
+* Max retention period for an SQS message is 14 days
+* **ChangeMessageVisibility** action to specify a different than default timeout
+* Use **LongPolling** to avoid continuously polling an SQS queue. With long poling SQS does not return a response till a message arrives, or the long poll times out. The **max timeout can be 20 seconds**
+* Exam scenario: Polling in a tight loop is burning CPU cycles and costing the company money. How would you fix this? Use long polling..
+* SQS Fanning out. Create an SNS topic and then use multiple SQS queues to subscribe from that topic.
+* There are no message priorities, so to do workflow priorities, configure multiple queues and distribute the content based on priority, then configure consumers to poll the high priority queues first and when they are empty then poll the low priory stuff.
