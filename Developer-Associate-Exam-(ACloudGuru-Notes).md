@@ -246,3 +246,12 @@
 * Read/Write Capacity units can be changed on the fly and DB can scale on the fly, they can also be configured to auto scale
 * Triggers are what makes the integration with DynamoDB Streams where all changes to Items such a Create, Update and Delete Items are stored in Streams for 24 hours. From there Lambdas can be triggered to do Audit or set Replication in another region. With Create the entire new Item with all attributes is passed. With Update only the updated attributes with both new and old values are passed and with Delete the entire Item will all attributes are  sent.
 
+### Query vs Scan (EXAM critical)
+* A query operation find items in a table using primary key attribute values only. You must supply a partition key name and a distinct value to search for.
+* You can optionally provide a Sort key name and value with the comparison operator to refine your search 
+* By default the query will return all attributes however to do a subset you use a **ProjectExpression** parameter
+* Query results are always sorted by the Sort key if you have one. If the data type of the sort key is a number, the results are sorted in the numeric order; otherwise they are sorted in ASCI character code values.
+* By default it's in **ascending order**, to reverse this set **ScanIndexForward** parameter to false.
+* By default Queries are going to be Eventually Consistent but you can change that to be Strongly Consistent
+* A Scan operation examines every item in the table. By default;t a scan returns all data attributes but you can limi this by using the **ProjectionExpression**
+* Generally Query is more efficient than Scan. Avoid using a Scan on large tables.
