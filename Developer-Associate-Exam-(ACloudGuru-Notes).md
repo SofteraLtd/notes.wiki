@@ -255,3 +255,17 @@
 * By default Queries are going to be Eventually Consistent but you can change that to be Strongly Consistent
 * A Scan operation examines every item in the table. By default;t a scan returns all data attributes but you can limi this by using the **ProjectionExpression**
 * Generally Query is more efficient than Scan. Avoid using a Scan on large tables.
+
+### Provisioned Throughput
+* We set Read and Write provisioned throughputs but how do we calculate them>
+* Formula: **(Size of Read rounded to nearest 4KB chunk / 4 KB) x no of Items = read throughput**
+* **Divide by 2 if eventual consistency**
+* **Exam scenario**: you have an app that requires to read 10 items of 1 KB per second using eventual consistency. What should you set the **read throughput** to?
+    * first find how many reads units per item we need e.g. 1KB rounded to the nearest 4KB increment = 4; 4KB/4KB = **1 read unit per item**
+    * 1 x 10 items = 10 
+    * using eventual consistency we get 10 / 2 = **5 units of read throughput** is the answer!
+* If answer is in a fraction like 7.5 then round it up to 8!
+* For **strong consistency** you divide by 1 instead
+* Scenario for **write throughput**: you have an app that requires to write 5 items, with each item being 10KB in size per second. What should be the write throughput for the app?
+    * Each write unit consists to 1KB of data. You need to write 5 items per second, with each item using 10KB of data. 5 x 10 = **50 write units**
+
