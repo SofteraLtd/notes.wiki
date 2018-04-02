@@ -268,4 +268,4 @@
 * For **strong consistency** you divide by 1 instead
 * Scenario for **write throughput**: you have an app that requires to write 5 items, with each item being 10KB in size per second. What should be the write throughput for the app?
     * Each write unit consists to 1KB of data. You need to write 5 items per second, with each item using 10KB of data. 5 x 10 = **50 write units**
-
+* What happens if you exceed your provisioned throughput? You get a **400 HTTP status code with ProvisionedThroughputExceededException**
