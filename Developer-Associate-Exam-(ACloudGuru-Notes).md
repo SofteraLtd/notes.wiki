@@ -278,3 +278,13 @@
     2. They are passed a token by their ID provider
     3. Your code calls AssumeRoleWithWebIdentity API and providers the provider's token and specifies the ARN for the IAM role
     4. App now can access DynamoDB from between 15 minutes to 1 hour (default is 1 hr)
+
+### Conditional Writes
+* If item = $10 then update to $12
+* Conditional writes are idempotent. This means that you can send the same conditional write request multiple times but it will have no further effect on the item after the first time DynamoDB performs the specified update. This is great for distributed systems as you can replay and send events again in case of a failure/network issue that has impacted requests earlier.
+
+### Atomic Counters
+* DynamoDB supports atomic counters, where you use the **UpdateItem** operation to increment or decrement the value of an existing attribute without interfering with other write requests. All write requests are applied in the order they were received. 
+* Atomic Counter updates are not idempotent
+
+* Single **BatchGetItem** can retrieve up to 1MB data in one shot which can have as many as 100 items. In addition it can get items from multiple tables.
