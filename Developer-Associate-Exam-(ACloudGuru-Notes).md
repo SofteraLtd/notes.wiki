@@ -310,3 +310,12 @@
 * Exam scenario: Polling in a tight loop is burning CPU cycles and costing the company money. How would you fix this? Use long polling..
 * SQS Fanning out. Create an SNS topic and then use multiple SQS queues to subscribe from that topic.
 * There are no message priorities, so to do workflow priorities, configure multiple queues and distribute the content based on priority, then configure consumers to poll the high priority queues first and when they are empty then poll the low priory stuff.
+
+## SNS
+* Consists of a Topic, inside there can be different Subscribers
+* Pub-sub 'push' mechanism
+* Can push notifications direct to Mobile devices such as Apple, Google, Fire OS, and Windows devices, as well as Android devices in China with Baidu Cloud Push
+* Besides pushing notifications directly to mobile devices, the SNS can also deliver notifications by SMS Text Messages or email, to Amazon SQS queues or to any HTTP endpoint.
+* SNS delivers appropriately formatted copies of your message to each subscriber (to multiple variant subscribers)
+*  Protocols HTTP, HTTPS, Email, Email-JSON, SQS, Application
+* Messages can be customised for each protocol
