@@ -288,3 +288,17 @@
 * Atomic Counter updates are not idempotent
 
 * Single **BatchGetItem** can retrieve up to 1MB data in one shot which can have as many as 100 items. In addition it can get items from multiple tables.
+
+## SQS
+* Messages can contain up to **256 KB of text in any format**. Used to be 64KB. Billing is still in 64KB chunks.
+* SQS ensure **at-least once** delivery and allows multiple readers and writers interacting simulataneiusly
+* Engineered to be highly available service with a tradeoff that it **does not guarantee FIFO**. For many distributed apps each message stands on its own, and as long as all messages are delivered, order does not matter
+* If order is important, you need to out sequencing info in each. message and re-order them at endpoints. 
+* SQS always PULL messages
+* Visibility timeout starts ticking once the consumer has picked up the message. The default timesout is after 30 seconds. Max is 12 hrs.
+* Support Autoscaling where you can have a threshold on queue size and after that is reached you can start spinning more EC2 instances with Consumer apps.
+* First 1 Million SQS requests per month are free
+* $0.50 per million requests thereafter
+* A single request can have from 1 to 10 messages, up to a max total payload of 256KB.
+* Each 64KB 'chunk' of payload is billed as 1 request, so although you may be making a single API  call for 256KB payload, it will be billed as 4 requests
+ 
