@@ -239,5 +239,10 @@
 * 2 types of indexes - Global and Local
     * **Local Secondary index** has the SAME partition key, different sort key
     * Can ONLY be created at Table creation time. They cannot be modified or removed later
+    * https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html
     * **Global Secondary index**  has DIFFERENT partition key and different sort key
     * Can be created at table creation or added LATER.
+* Can have 5 local AND 5 global secondary indexes per Table
+* Read/Write Capacity units can be changed on the fly and DB can scale on the fly, they can also be configured to auto scale
+* Triggers are what makes the integration with DynamoDB Streams where all changes to Items such a Create, Update and Delete Items are stored in Streams for 24 hours. From there Lambdas can be triggered to do Audit or set Replication in another region. With Create the entire new Item with all attributes is passed. With Update only the updated attributes with both new and old values are passed and with Delete the entire Item will all attributes are  sent.
+
