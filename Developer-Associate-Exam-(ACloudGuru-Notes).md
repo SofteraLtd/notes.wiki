@@ -273,3 +273,8 @@
 ### Web Identity Providers
 * DynamoDB allows authenticating via the Web Identity Providers like Google, Facebook, Amazon etc.
 * This is done using **AssumeRoleWithWebIdentity** API - create a role with this first
+* Points for exam:
+    1. User always authenticate with ID provider (such as Facebook)
+    2. They are passed a token by their ID provider
+    3. Your code calls AssumeRoleWithWebIdentity API and providers the provider's token and specifies the ARN for the IAM role
+    4. App now can access DynamoDB from between 15 minutes to 1 hour (default is 1 hr)
