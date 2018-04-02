@@ -217,8 +217,27 @@
 * GW VTL - VTL on S3 can have 1500 tapes which is about 1PB in storage size. Virtual Tape Glacier has **unlimited** tapes.
 
 ## Snowball
-* Legacy used to be Import/Export disks which caused a whole sorts of issues as people would send their own which were difficult to manage of AWS. Import/Export still available although legacy and no refs on Console.
+* Legacy used to be Import/Export disks which caused a whole sorts of issues as people would send their own which were difficult to manage for AWS. Import/Export still available although legacy and no refs exist on the Console.
 * Snowball is a petabyte scale data transport solution. It's a tamper resistant brief-case size appliance for moving large amounts of data and sending to AWS.
 * Snowball can Import to S3 and Export from S3
 * Snowball Edge is similar but also comes with the Compute capability such as Lambdas to execute and collect data at source, store it in Snowball.
 * Snowmobile is a massive exabytes level of data. 100PB of data, order a few of them to do exabytes, complete data centre migration
+
+## DynamoDB - biggest topic in Developer Associate Exam!
+* Read FAQ
+* Consistent low latency access at any scale
+* Keep 3 copies of data in physically isolated data centres
+* 2 Consistency models:
+    * Eventual is default, all data will be in sync within one second time, ideal for most use cases where absolute strong consistency is not a must.
+    * Strong consistency also supported although comes at a cost of Read performance
+* 2 types of primary keys
+    * **single attribute key** (think unique ID). This is a partition key (aka Hash Key) composed of one attribute
+    * **composite** (think unique ID and a date range). Partition Key & Sort Key (Hash and Range) composed of two attributes.
+* Partition Key: DynamoDB uses partition key's value as an input to an internal hash function. The output of the hash function determines the partition ( this is simply the physical location in which the data is stored).
+* No two items in a table can have same partition key!
+* For Composite, the Partition Key is same as above but additionally you also have a Sort Key. Example is when you post to a particular thread in a forum, your post will have a partition key based on user id and your multiple posts will share the same partition key but within that your comments are stored in a sorted order based on time (sort key).
+* 2 types of indexes - Global and Local
+    * **Local Secondary index** has the SAME partition key, different sort key
+    * Can ONLY be created at Table creation time. They cannot be modified or removed later
+    * **Global Secondary index**  has DIFFERENT partition key and different sort key
+    * Can be created at table creation or added LATER.
