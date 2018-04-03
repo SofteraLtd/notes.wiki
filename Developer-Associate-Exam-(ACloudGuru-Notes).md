@@ -320,14 +320,14 @@
 *  Protocols HTTP, HTTPS, Email, Email-JSON, SQS, Application
 * Messages can be customised for each protocol
 
-## SWF vs SQS
-* Amazon SWF presents a task-oriented API where SQS offers a message-oriented API
-* SWF ensures that a task is assigned only once and is never duplicated. With SQS you need to handle duplicated messages and may also need to ensure that a message is processed only once
-* SWF keeps track of all the tasks and events in an application. With SQS you need to implement your own application level tracking, especially if your app uses multiple queues.
-
+## SWF
 * Amazon SWF is useful for automating workflows that include long-running human tasks (e.g. approvals, reviews, investigations, etc.) Amazon SWF reliably tracks the status of processing steps that run up to several days or months.
 * Maintaining your application's execution state (e.g. which steps have completed, which ones are running, etc.) is a perfect use case for SWF.
 * It has workers, domains, and deciders
 * The decider is a program that controls the coordination of tasks, i.e. their ordering, concurrency, and scheduling according to the application logic.
 * SWF Domains isolate a set of activity types, workflow executions and task lists from others within a same account.
 * The maximum retention time for workflow can be 1 year and value is specified in seconds.
+### SWF vs SQS
+* Amazon SWF presents a task-oriented API where SQS offers a message-oriented API
+* SWF ensures that a task is assigned only once and is never duplicated. With SQS you need to handle duplicated messages and may also need to ensure that a message is processed only once
+* SWF keeps track of all the tasks and events in an application. With SQS you need to implement your own application level tracking, especially if your app uses multiple queues.
