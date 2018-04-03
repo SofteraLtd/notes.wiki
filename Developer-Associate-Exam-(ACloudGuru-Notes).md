@@ -333,7 +333,16 @@
 * SWF keeps track of all the tasks and events in an application. With SQS you need to implement your own application level tracking, especially if your app uses multiple queues.
 
 ## Elastic Beanstalk
-* Platforms supported are: PHP, Ruby, Python, Tomcat, .Net, Java, Go, Docker and Node.js
+* Platforms supported are: 
+    * Apache HTTP Server with PHP
+    * Passenger or Puma with Ruby
+    * Apache HTTP Server with Python
+    * Tomcat for Java apps
+    * IIS 7.5, 8 or 8.5 with .Net
+    * Nginx or Apache HTTP Server for Node.js apps
+    * Java SE
+    * Go and
+    * Docker
 * EB creates everything for you e.g. EC2, LB, Autoscaling, Rolling Deployments, Monitoring, VPC and even DB. Amazon recommends that you create own RDS and connect that to EB instead otherwise when you delete EB, everything including DB will be removed.
 * EB is free but the resources underneath are charged
 * You can have multiple versions of your app
