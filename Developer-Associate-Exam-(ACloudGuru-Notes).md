@@ -319,3 +319,8 @@
 * SNS delivers appropriately formatted copies of your message to each subscriber (to multiple variant subscribers)
 *  Protocols HTTP, HTTPS, Email, Email-JSON, SQS, Application
 * Messages can be customised for each protocol
+
+## SWF vs SQS
+* Amazon SWF presents a task-oriented API where SQS offers a message-oriented API
+* SWF ensures that a task is assigned only once and is never duplicated. With SQS you need to handle duplicated messages and may also need to ensure that a message is processed only once
+* SWF keeps track of all the tasks and events in an application. With SQS you need to implement your own application level tracking, especially if your app uses multiple queues.
