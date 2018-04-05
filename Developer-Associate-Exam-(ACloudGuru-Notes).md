@@ -363,3 +363,10 @@
 * IAM Role Creation and Assignment is supported
 * Much more powerful and customisable when creating stacks compared to EB
 
+## AWS Shared Responsibility
+* See https://d1.awsstatic.com/whitepapers/Security/AWS_Security_Best_Practices.pdf
+* There are three levels
+    * IaaS level - this is for EC2 and other bare bone infra services. Most things are Client's responsibility including patching the OS etc, see above doc
+    * Container services, where OS, Network Config and Platform becomes AWS responsibility 
+    * For Abstracted services such as RDS and DynamoDB Amazon does it all except the customer data and client side encryption etc
+
