@@ -348,3 +348,16 @@
 * You can have multiple versions of your app
 * App can be split your app into tiers. You can update the app directly and can also update the EB configuration i.e. EC2 instance types, Tags, AutoScaling config etc
 * Updates (deployments) can be 1 instance at a time, a %age of instances, or immutable update (like blue green stand up a parallel env)
+
+
+## Cloud Formation
+* A Cloudformation Template is essentially an architectural diagram and a CloudFormation Stack is the end result of that diagram i.e. what os actually provisioned.
+* Template Input Parameters are supplied at stack creation time, such as DB name, passwords etc. Maxed at 60
+* Template output values are used with **Fn:GetAtt** method. This is like IP address of a provisioned resource. Used to output / log or pass this to other stacks. Maxed at 60
+* By default **automatic rollback on error** feature is enabled.
+* You are charged for errors i.e. resources that existed prior to the rollback
+* CF itself is free
+* Stacks can wait for applications to be provisioned using the **WaitCondition**
+* Route53 is completely supported, this includes creating new hosted zones or updating existing
+* You can create A Records, Aliases etc
+* IAM Role Creation and Assignment is supported
