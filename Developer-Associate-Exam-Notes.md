@@ -370,3 +370,13 @@
     * Container services, where OS, Network Config and Platform becomes AWS responsibility 
     * For Abstracted services such as RDS and DynamoDB Amazon does it all except the customer data and client side encryption etc
 
+## Route53
+* A Record is to route to EC2 with an EIP, as Address Record points to a static IP
+* Since ELB can't have IPs, you must use an Alias Record to point to their DNS Name
+* TTL is the length of time a DNS record is cached on your PC or on a resolving server. It's in seconds. The caching avoids looking up or thrashing resolving servers.
+* Often TTL is defaulted to 2 days. To do a DNS migration say from Azure to AWS, you lower it to something like 300 (5 mins) and then wait 2 days, then switch DNS. This way the impact due to cache is only down to 5 mins window.
+* CName or canonical name is used to resolve one domain name to another e.g. if your mobile website's domain name is m.softera.io, you may also want the name mobile.softera.io to point to the same address.
+* Alias record is something created by Amazon Route53. It is very similar to CNAME as you map one DNS Name to another. It is used to point to ELBs, CDN and S3 buckets hosting websites.
+* Key difference: a CName can not be used as a zone apex record i.e. softer.io, that must either be an A Record or an Alias.
+*  Making requests to Alias records are free but requests to CName are charged
+* Therefore always prefer to use an Alias record over CName
