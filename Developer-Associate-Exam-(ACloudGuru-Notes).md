@@ -361,3 +361,5 @@
 * Route53 is completely supported, this includes creating new hosted zones or updating existing
 * You can create A Records, Aliases etc
 * IAM Role Creation and Assignment is supported
+* Much more powerful and customisable when creating stacks compared to EB
+
