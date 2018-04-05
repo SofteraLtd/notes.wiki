@@ -380,3 +380,10 @@
 * Key difference: a CName can not be used as a zone apex record i.e. softer.io, that must either be an A Record or an Alias.
 *  Making requests to Alias records are free but requests to CName are charged
 * Therefore always prefer to use an Alias record over CName
+
+### Routing Policies
+* Simple
+* Weighted - 80% to production site (ELB1) and 20% to new version in beta on ELB2
+* Latency - route your traffic based on the lowest network latency for your end user
+* Failover
+* Geolocation 
