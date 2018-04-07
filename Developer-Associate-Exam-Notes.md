@@ -388,7 +388,17 @@
 * Failover - for active passive setups where R53 monitors the health of primary site using healthchecks and route to secondary based on an outage. E.g. healthcheck can be configured to monitor your ELB DNS. When all instances behind the ELB are down, the R53 can route traffic to another parallel setup in a different region
 * Geolocation - based on end users where they are located e.g. European users are routed to Europe instances 
 
-## Exam Tips
+### Exam Tips
 * ELBs don't have an IP v4 address, you always connect to them using their DNS name
 * Understand the diff between an Alias Record and CNAME
 * In a choice, always choose Alias records over CNAME on AWS
+
+## VPC
+* Logical DC in AWS
+* A default VPC is created in every region of AWS when you create your account. All subnets in Default VPC (per AZ) are public. Route to internet via IGW.
+* http://cidr.xyz
+* Can have multiple VPCs in same region (soft limit is 5 but can be changed)
+* Max IPs in a VPC can be /16 (65,536)
+* Can have a segregated VPC for production instances/infra
+* VPCs can be connected using VPC Peering. This can be cross account also.
+* No Transitive peering supported - hub spoke architecture, only the central VPC can talk to its connected VPCs
