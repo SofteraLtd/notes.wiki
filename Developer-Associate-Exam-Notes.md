@@ -382,8 +382,13 @@
 * Therefore always prefer to use an Alias record over CName
 
 ### Routing Policies
-* Simple
+* Simple - round robin
 * Weighted - 80% to production site (ELB1) and 20% to new version in beta on ELB2
 * Latency - route your traffic based on the lowest network latency for your end user
-* Failover
-* Geolocation 
+* Failover - for active passive setups where R53 monitors the health of primary site using healthchecks and route to secondary based on an outage. E.g. healthcheck can be configured to monitor your ELB DNS. When all instances behind the ELB are down, the R53 can route traffic to another parallel setup in a different region
+* Geolocation - based on end users where they are located e.g. European users are routed to Europe instances 
+
+## Exam Tips
+* ELBs don't have an IP v4 address, you always connect to them using their DNS name
+* Understand the diff between an Alias Record and CNAME
+* In a choice, always choose Alias records over CNAME on AWS
