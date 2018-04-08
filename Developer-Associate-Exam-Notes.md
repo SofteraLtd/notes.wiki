@@ -398,7 +398,11 @@
 * A default VPC is created in every region of AWS when you create your account. All subnets in Default VPC (per AZ) are public. Route to internet via IGW.
 * http://cidr.xyz
 * Can have multiple VPCs in same region (soft limit is 5 but can be changed)
-* Max IPs in a VPC can be /16 (65,536)
+* Max IPs in a VPC can be `/16` (65,536)
 * Can have a segregated VPC for production instances/infra
 * VPCs can be connected using VPC Peering. This can be cross account also.
 * No Transitive peering supported - hub spoke architecture, only the central VPC can talk to its connected VPCs
+* Creating a new VPC creates a default Route, SG and a default NACL. No subnets or IGW is created.
+* `/24` gives you 256 IPs (e.g. in a subnet). But only 251 will be available to you. **The first 4 and the last IP address in each CIDR block are reserved by AWS for internal use**
+* VPC CIDR: 10.0.0.0/16 (for max IPs); Subnet1 10.0.1.0/24 (251); Subnet2 10.0.2.0/24; and so on
+* 
