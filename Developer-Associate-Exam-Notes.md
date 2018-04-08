@@ -405,4 +405,4 @@
 * Creating a new VPC creates a default Route, SG and a default NACL. No subnets or IGW is created.
 * `/24` gives you 256 IPs (e.g. in a subnet). But only 251 will be available to you. **The first 4 and the last IP address in each CIDR block are reserved by AWS for internal use**
 * VPC CIDR: 10.0.0.0/16 (for max IPs); Subnet1 10.0.1.0/24 (251); Subnet2 10.0.2.0/24; and so on
-* 
+* The default Route created with VPC is known as Main Route. All subnets by default will use the Main route hence its a best practice to keep this route local i.e. do not attach IGW to this.
