@@ -416,7 +416,7 @@
 * Both SG and NACL are within a VPC, they can't span multiple VPCs
 * NACL contains a numbered list of rules. Amazon recommends to add new rules in NACL with increments of 100 e.g. the default rule number is 100. Adding another rule will be 200 and so on. 
 * SG are stateless so when you define a rule for inbound it works for out as well whereas in NACL you have to define them explicitly for outbounds as NACLs are stateless
-* For NACL outbound rules, see https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_ACLs.html#VPC_ACLs_Ephemeral_Ports 
+* Allow **ephemeral ports on outbound** rules only, see https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_ACLs.html#VPC_ACLs_Ephemeral_Ports 
 * NACL rules are evaluated in their numeric order. If you have duplicate rules, the first numeric rule will be evaluated. As soon as the traffic matches the rule, the Allow/Deny is applied and evaluation ends.
 * NACL can be very powerful to blacklist certain IPs, IP ranges etc. See: https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_Appendix_NACLs.html
 
