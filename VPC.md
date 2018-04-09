@@ -109,10 +109,10 @@ d) Specify one or more route tables to control the routing of traffic between yo
 * Overall every subnet **must be associated** with network ACL.
 * See use-case specific recommended ACLs: [here](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_Appendix_NACLs.html)
 ### Key diffs between ACL and SG
-* SG operates are instance level (first layer of defense) whereas ACL operates at the subnet level (second layer of defense)
+* SG operates at instance level (first layer of defense) whereas ACL operates at the subnet level (second layer of defense)
 * SG supports allow rules only whereas **ACL supports both allow and deny rules**
 * SG is stateful, return traffic is always allowed irrespective of its in rules, whereas ACL is stateless, **return traffic must be explicitly allowed by rules**
-* In SG, AWS evaluates all rules before deciding whether to allow traffic, whereas in ACL the AWS processes rules in number order when deciding to allow traffic.
+* In SG, AWS evaluates all rules before deciding whether to allow traffic, whereas in ACL the AWS processes rules in number order when deciding to allow traffic and stops at the very first rule that match
 * SG is applied selectively to individual instances, where ACL is automatically applied to all instances in the associated subnets; this is a backup layer of defense, so you don't have to rely on someone specifying the security group.
 
 ## NAT Instance and GWs
