@@ -418,7 +418,8 @@
         * DHCP traffic
         * Traffic to and from 169.254.169.254 for instance metadata
         * traffic to the reserved IP address for the default VPC router
-* A Bastion host is to securely admin instances in private subnets. The bastion is security hardened where you have SSH and RDP ports open-end just to your IPs. You 'jump' onto the bastion and from there SSH into the private instances.
+* A Bastion host is to securely admin instances in private subnets. The bastion is security hardened where you have SSH and RDP ports open-end just to your IPs. You 'jump' onto the bastion and from there SSH into the private instances. 
+* Make Bastions HA by having them in at least 2 availability zones or use AutoScaling to auto bring up in case one goes down.
 
 ### NACL
 * Each subnet must be associated with one and only one NACL. If you don't explicitly do this by default each subnet is assigned with the default NACL
