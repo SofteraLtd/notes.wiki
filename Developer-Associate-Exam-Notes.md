@@ -406,3 +406,17 @@
 * `/24` gives you 256 IPs (e.g. in a subnet). But only 251 will be available to you. **The first 4 and the last IP address in each CIDR block are reserved by AWS for internal use**
 * VPC CIDR: 10.0.0.0/16 (for max IPs); Subnet1 10.0.1.0/24 (251); Subnet2 10.0.2.0/24; and so on
 * The default Route created with VPC is known as Main Route. All subnets by default will use the Main route hence its a best practice to keep this route local i.e. do not attach IGW to this.
+* You can **only associate a subnet with one NACL** (not multiple). A default NACL is created when you create a VPC. All subnets are assigned to it.
+
+### NACL
+* Each subnet must be associated with one and only one NACL. If you don't explicitly do this by default each subnet is assigned with the default NACL
+* A NACL can be associated with multiple subnets, but not vice versa. When you associate a subnet with a NACL, it's previous association is removed.
+* Network ACLs can span availability zones. 
+* The default NACL is created to ALLOW all inbound and outbound traffic however, if you create a custom / new NACL, when it is created, everything in/out is in DENIED state, till you add rules!
+* Both SG and NACL are within a VPC, they can't span multiple VPCs
+* NACL contains a numbered list of rules. Amazon recommends to add new rules in NACL with increments of 100 e.g. the default rule number is 100. Adding another rule will be 200 and so on. 
+* SG are stateless so when you define a rule for inbound it works for out as well whereas in NACL you have to define them explicitly for outbounds as NACLs are stateless
+* For NACL outbound rules, see https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_ACLs.html#VPC_ACLs_Ephemeral_Ports 
+* NACL rules are evaluated in their numeric order. If you have duplicate rules, the first numeric rule will be evaluated. As soon as the traffic matches the rule, the Allow/Deny is applied and evaluation ends.
+* NACL can be very powerful to blacklist certain IPs, IP ranges etc. See: https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_Appendix_NACLs.html
+
