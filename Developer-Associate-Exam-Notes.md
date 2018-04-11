@@ -1,6 +1,9 @@
 * Overlaps with Solution Architect Associate 
 * DynamoDB is covered in-depth
 * Application Integration, Analytics and S3 sections
+* Region vs Zone:
+    * **Zone**: A distinct location within a geographic area designed to provide high availability to a specific geography.
+    * **Region**: An independent collection of AWS computing resources in a defined geography.
 
 # EBS
 * EBS and EC2 are in the same AZ
@@ -134,7 +137,8 @@
     * Data Transfer Pricing (moving data within S3 replicating from a region to another)
     * Transfer Acceleration - Leveraging the AWS CDN to upload to S3 buckets. CDN use fast network connections. Users upload to the nearest CDN endpoint and from there it leverages the CDN network to route data to the S3 bucket in a particular region. Can enhanced significantly for long distanced uploads.
 * Has a universal namespace that means the bucket names must be unique globally. The S3 console also shows Global in the region. The actual Buckets are in regions where you've create them but you see them all in one place in the console!
-* Unlimited storage with object size ranges from 0bytes to 5TB
+* Unlimited storage with object size ranges from 0 bytes to 5TB
+* Amazon S3 objects can range in size from a minimum of 0 bytes to a maximum of 5 terabytes. The **largest object that can be uploaded in a single PUT is 5 gigabytes**. For objects larger than 100 megabytes, customers should consider using the Multipart Upload capability.
 * **Read S3 FAQ before exam**
 * Can have bucket level and or object level tags. Objects don't inherit bucket tags.
 * 3 types of server side encryption and client side enc supported
