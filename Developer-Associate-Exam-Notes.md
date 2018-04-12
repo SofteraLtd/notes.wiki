@@ -438,3 +438,12 @@
 * NACL rules are evaluated in their numeric order. If you have duplicate rules, the first numeric rule will be evaluated. As soon as the traffic matches the rule, the Allow/Deny is applied and evaluation ends.
 * NACL can be very powerful to blacklist certain IPs, IP ranges etc. See: https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_Appendix_NACLs.html
 * **Block IP addresses** using NACLs not Security Groups
+
+## AWS Practice Test
+* 3 parts of SWF - `Decider` `Activity worker` `Activity starter`. See: https://docs.aws.amazon.com/amazonswf/latest/developerguide/swf-dev-actors.html
+* All API calls	across different services are recorded in CloudTrail
+* 3 Valid sections of a Cloud Formation template
+* RDS does not support DB2
+* RDP port is 3389
+* There's no SDK for C
+* Scored 90%
