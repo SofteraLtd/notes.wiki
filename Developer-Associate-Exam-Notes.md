@@ -355,9 +355,10 @@
 
 
 ## Cloud Formation
+* Must know the Template's anatomy (parts): https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html#w2ab2c17c15b9
 * A Cloudformation Template is essentially an architectural diagram and a CloudFormation Stack is the end result of that diagram i.e. what os actually provisioned.
-* Template Input Parameters are supplied at stack creation time, such as DB name, passwords etc. Maxed at 60
-* Template output values are used with **Fn:GetAtt** method. This is like IP address of a provisioned resource. Used to output / log or pass this to other stacks. Maxed at 60
+* Template Input **Parameters** are supplied at stack creation time, such as DB name, passwords etc. Maxed at 60
+* Template **Output** values are used with **Fn:GetAtt** method. This is like IP address of a provisioned resource. Used to output / log or pass this to other stacks. Maxed at 60
 * By default **automatic rollback on error** feature is enabled.
 * You are charged for errors i.e. resources that existed prior to the rollback
 * CF itself is free
