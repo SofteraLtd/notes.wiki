@@ -229,11 +229,14 @@
 
 ## DynamoDB - biggest topic in Developer Associate Exam!
 * Read FAQ
-* Consistent low latency access at any scale
+* Consistent low latency access at any scale (runs solely on SSDs)
 * Keep 3 copies of data in physically isolated data centres
+* Table names are case sensitive
+* There is no explicit limitation on the number of attributes associated with an individual item, but the aggregate size of an item, including all the attribute names and attribute values, **cannot exceed 400KB**.
 * 2 Consistency models:
     * Eventual is default, all data will be in sync within one second time, ideal for most use cases where absolute strong consistency is not a must.
     * Strong consistency also supported although comes at a cost of Read performance
+* When reading data from Amazon DynamoDB, users can specify whether they want the read to be eventually consistent or strongly consistent. Default is eventual
 * 2 types of primary keys
     * **single attribute key** (think unique ID). This is a partition key (aka Hash Key) composed of one attribute
     * **composite** (think unique ID and a date range). Partition Key & Sort Key (Hash and Range) composed of two attributes.
@@ -249,6 +252,21 @@
 * Can have 5 local AND 5 global secondary indexes per Table
 * Read/Write Capacity units can be changed on the fly and DB can scale on the fly, they can also be configured to auto scale
 * Triggers are what makes the integration with DynamoDB Streams where all changes to Items such a Create, Update and Delete Items are stored in Streams for 24 hours. From there Lambdas can be triggered to do Audit or set Replication in another region. With Create the entire new Item with all attributes is passed. With Update only the updated attributes with both new and old values are passed and with Delete the entire Item will all attributes are  sent.
+
+## APIs
+* **CreateTable** – Creates a table and specifies the primary index used for data access.
+* **UpdateTable** – Updates the provisioned throughput values for the given table.
+* **DeleteTable** – Deletes a table.
+* **DescribeTable** – Returns table size, status, and index information.
+* **ListTables** – Returns a list of all tables associated with the current account and endpoint.
+* **PutItem** – Creates a new item, or replaces an old item with a new item (including all the attributes). If an item already exists in the specified table with the same primary key, the new item completely replaces the existing item. You can also use conditional operators to replace an item only if its attribute values match certain conditions, or to insert a new item only if that item doesn’t already exist.
+* **BatchWriteItem** – Inserts, replaces, and deletes multiple items across multiple tables in a single request, but not as a single transaction. Supports batches of up to 25 items to Put or Delete, with a maximum total request size of 16 MB.
+* **UpdateItem** – Edits an existing item's attributes. You can also use conditional operators to perform an update only if the item’s attribute values match certain conditions.
+* **DeleteItem** – Deletes a single item in a table by primary key. You can also use conditional operators to perform a delete an item only if the item’s attribute values match certain conditions.
+* **GetItem** – The GetItem operation returns a set of Attributes for an item that matches the primary key. The GetItem operation provides an eventually consistent read by default. If eventually consistent reads are not acceptable for your application, use ConsistentRead.
+* **BatchGetItem** – The BatchGetItem operation returns the attributes for multiple items from multiple tables using their primary keys. A single response has a size limit of 16 MB and returns a maximum of 100 items. Supports both strong and eventual consistency.
+* **Query** –  Gets one or more items using the table primary key, or from a secondary index using the index key. You can narrow the scope of the query on a table by using comparison operators or expressions. You can also filter the query results using filters on non-key attributes. Supports both strong and eventual consistency. A single response has a size limit of 1 MB.
+* **Scan** – Gets all items and attributes by performing a full scan across the table or a secondary index. You can limit the return set by specifying filters against one or more attributes.
 
 ### Query vs Scan (EXAM critical)
 * A query operation find items in a table using primary key attribute values only. You must supply a partition key name and a distinct value to search for.
