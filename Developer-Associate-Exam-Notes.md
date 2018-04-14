@@ -232,6 +232,8 @@
 * Consistent low latency access at any scale (runs solely on SSDs)
 * Keep 3 copies of data in physically isolated data centres
 * Table names are case sensitive
+* A single response (query or scan) has a size limit of 1 MB.
+* The read units required is the number of bytes fetched by the scan operation, rounded to the nearest 4KB, divided by 4KB. Scanning a table with consistent reads consumes twice the read capacity as a scan with eventually consistent reads.
 * There is no explicit limitation on the number of attributes associated with an individual item, but the aggregate size of an item, including all the attribute names and attribute values, **cannot exceed 400KB**.
 * 2 Consistency models:
     * Eventual is default, all data will be in sync within one second time, ideal for most use cases where absolute strong consistency is not a must.
@@ -252,6 +254,9 @@
 * Can have 5 local AND 5 global secondary indexes per Table
 * Read/Write Capacity units can be changed on the fly and DB can scale on the fly, they can also be configured to auto scale
 * Triggers are what makes the integration with DynamoDB Streams where all changes to Items such a Create, Update and Delete Items are stored in Streams for 24 hours. From there Lambdas can be triggered to do Audit or set Replication in another region. With Create the entire new Item with all attributes is passed. With Update only the updated attributes with both new and old values are passed and with Delete the entire Item will all attributes are  sent.
+* Q: Does DynamoDB have a JSON data type?
+No, but you can use the [document SDK](https://github.com/awslabs/dynamodb-document-js-sdk) to pass JSON data directly to DynamoDB. DynamoDB’s data types are a superset of the data types supported by JSON. The document SDK will automatically map JSON documents onto native DynamoDB data types.
+* Unlimited scalability but If you wish to exceed throughput rates of 10,000 writes/second or 10,000 reads/second, you must first contact Amazon through this online form.
 
 ## APIs
 * **CreateTable** – Creates a table and specifies the primary index used for data access.
