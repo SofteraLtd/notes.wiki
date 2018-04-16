@@ -252,11 +252,17 @@
     * **Global Secondary index**  has DIFFERENT partition key and different sort key
     * Can be created at table creation or added LATER.
 * Can have 5 local AND 5 global secondary indexes per Table
+* Local secondary indexes are updated automatically when the primary index is updated. Similar to reads from a primary index, LSI supports both strong and eventually consistent read options.
+* GSIs support eventual consistency. When items are inserted or updated in a table, the GSIs are not updated synchronously. Under normal operating conditions, a write to a global secondary index will propagate in a fraction of a second
+* What happens if my application performs more reads or writes than my provisioned capacity?
+If your application performs more reads/second or writes/second than your table’s provisioned throughput capacity allows, requests above your provisioned capacity will be throttled and you will receive 400 error codes. For instance, if you had asked for 1,000 write capacity units and try to do 1,500 writes/second of 1 KB items, DynamoDB will only allow 1,000 writes/second to go through and you will receive error code 400 on your extra requests. You should use CloudWatch to monitor your request rate to ensure that you always have enough provisioned throughput to achieve the request rate that you need.
 * Read/Write Capacity units can be changed on the fly and DB can scale on the fly, they can also be configured to auto scale
 * Triggers are what makes the integration with DynamoDB Streams where all changes to Items such a Create, Update and Delete Items are stored in Streams for 24 hours. From there Lambdas can be triggered to do Audit or set Replication in another region. With Create the entire new Item with all attributes is passed. With Update only the updated attributes with both new and old values are passed and with Delete the entire Item will all attributes are  sent.
 * Q: Does DynamoDB have a JSON data type?
 No, but you can use the [document SDK](https://github.com/awslabs/dynamodb-document-js-sdk) to pass JSON data directly to DynamoDB. DynamoDB’s data types are a superset of the data types supported by JSON. The document SDK will automatically map JSON documents onto native DynamoDB data types.
 * Unlimited scalability but If you wish to exceed throughput rates of 10,000 writes/second or 10,000 reads/second, you must first contact Amazon through this online form.
+* Q: What data types can be indexed?
+All scalar data types (Number, String, Binary, and Boolean) can be used for the sort key element of the local secondary index key. Set, list, and map types cannot be indexed.
 
 ## APIs
 * **CreateTable** – Creates a table and specifies the primary index used for data access.
@@ -378,7 +384,14 @@ No, but you can use the [document SDK](https://github.com/awslabs/dynamodb-docum
 
 
 ## Cloud Formation
-* Must know the Template's anatomy (parts): https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html#w2ab2c17c15b9
+* AWS CloudFormation introduces two concepts: The template, a JSON or YAML-format, text-based file that describes all the AWS resources you need to deploy to run your application and the stack, the set of AWS resources that are created and managed as a single unit when AWS CloudFormation instantiates a template.
+* AWS CloudFormation templates are JSON or YAML-formatted text files that are comprised of five types of elements:
+1. An optional list of template parameters (input values supplied at stack creation time)
+2. An optional list of output values (e.g. the complete URL to a web application)
+3. An optional list of data tables used to lookup static configuration values (e.g., AMI names)
+4. The list of AWS resources and their configuration values
+5. A template file format version number
+See: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html#w2ab2c17c15b9
 * A Cloudformation Template is essentially an architectural diagram and a CloudFormation Stack is the end result of that diagram i.e. what os actually provisioned.
 * Template Input **Parameters** are supplied at stack creation time, such as DB name, passwords etc. Maxed at 60
 * Template **Output** values are used with **Fn:GetAtt** method. This is like IP address of a provisioned resource. Used to output / log or pass this to other stacks. Maxed at 60
