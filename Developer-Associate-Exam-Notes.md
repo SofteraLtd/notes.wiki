@@ -10,7 +10,7 @@
 * Can modify the EBS volume on the fly w/o outage. (Can't modify the Magnetic volume!). You can change the size and storage type on the fly!
 * To move an EBS volume from one AZ to another you need to create a snapshot first. You can create a new volume from the snapshot in a new AZ.
 * To move an EC2 instance from one region to another, you take an AMI with snapshot, then copy the AMI/snapshot to the other region. In the new region then create an instance from that AMI.
-* Snapshots are saved on S3 (point in time copy of vol). Snapshots are incremental. First snapshot takes time. Future are only incremental changes are stored.
+* Snapshots are saved on S3 (point in time copy of vol). Snapshots are incremental. First snapshot takes time. Subsequent ones have incremental changes stored only.
 * Volumes will ALWAYS be in the same AZ as your EC2 instance
 * To move an EC2 volume from one AZ/Region to another, take a snap or an image of it, then copy it to the new AZ / Region.
 * Snapshots of encrypted volumes are encrypted automatically. Also Volumes created from enc snaps are encrypted as well
