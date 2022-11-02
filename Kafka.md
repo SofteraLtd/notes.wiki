@@ -19,5 +19,26 @@
 * Controller assigns work to a Leader who forms a quorum with Follower nodes (based on Replication factor)
 * Both Producer and Consumer app puts a load on the Cluster however, the load from Consumption is lot more than Producers on the Cluster
 
+# Installation
+* Linux, Java 8 and Scala runtime dependencies
+* Grab binary distro from one of official kafka mirrors
+* config/**server.properties** is the Broker configuration file
+* config/**producer.properties** and config/**consumer.properties**
+
+# Topic
+* Named feed or category for messages!
+* Logical entity spans across entire cluster of brokers
+* Physically represented as a Log file
+* New Messages are appended to a time ordered sequential stream
+* Each Message / event is immutable (can't be changed once received)
+* Each Message has a **timestamp**, **unique identifier**, and binary **payload** of data. 
+  * Timestamp represents when a message is received by the Kafka broker
+  * Combination of Timestamp and MessageID determines where the message is placed within a Kafka Topic
+* The **Message Offset** is a critical concept - it's a placeholder (cursor or bookmark) for the last read message position for a consumer!
+* The offset is entirely established and maintained by the Consumer. offset: 0 means start consuming from the beginning
+* **Message Retention Policy** determines the time/duration for how long a Kafka topic can retain messages. It's configurable in hours, the default is 168 i.e. 7 days. Passed that they will start truncating like a circular log!
+* All messages are retained whether they are consumed or not!
+* The Retention policy is defined on a per topic basis
+
 
 
