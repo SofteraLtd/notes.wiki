@@ -72,7 +72,10 @@
 * Based on the replication-factor, the leader node forms a quorum with peer brokers and start replicating the partition log to achieve the desired redundancy
 * For a replication-factor=3, the leader engages 2 peer brokers to form a quorum and start copying the partition log for redundancy. When all members of a replication quorum are caught-up, and a fully synchronized replica set is in place and it is reported to the cluster as **In-Sync Replicaset**
 * When an **ISR** is achieved (i.e. same as replication factor) for each partition within a topic then it is considered to be in a **healthy state**
-* If the number of ISR fall behind, intervention is required. This therefore requires active monitoring!
+* If the number of ISR fall behind, intervention is required. This therefore requires active monitoring! 
+* bin/kafka-topics.sh --describe --topic <topic name> to see details, e.g.
+  * **Leader: 0 Replicas: 1,0,2 Isr: 0,2** - denotes the quorum is unhealthy as Isr has lagged due to node 1 being down!
+ 
 
 
 
