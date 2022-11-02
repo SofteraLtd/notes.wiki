@@ -60,6 +60,22 @@
 * Hence the scalability formula in Kafka is multiple partitions and ideally managed / residing on a different broker node
 * Each Partition is mutually exclusive and they receive unique messages in Kafka topic. This allows a topics load distributed! This also allows parallelism during consumption as a Consumer can simultaneously consume from all partitions!
 * How Kafka producer can split messages amongst the partitions is based on a partitioning scheme. If none is specified then default is round-robin
+* Each Broker has the metadata / knowledge of the partitions in a topic and on which node (broker) it exists!. This is passed to the Publisher who can then send messages appropriately to the right broker.
+* Partitioning increases the parallelism, throughput however message ordering can't be guaranteed across all the partitions.
+* Every message is totally ordered within each Partition in the sequence in which it is received however ordering across topic's partitions is up to the Consumers to handle.
+* For a global order need single partition only although the trade-off's there!
+
+# Reliable Messaging
+* Redundancy of messages for fault-tolerance achieved via **Replication Factor** for each topic!
+* Should be set to a minimum of 2-3 to avoid message loss due to network, disk or any combination of issues affecting a broker
+* Configured at topic level so can vary from topic to topic!!
+* Based on the replication-factor, the leader node forms a quorum with peer brokers and start replicating the partition log to achieve the desired redundancy
+* For a replication-factor=3, the leader engages 2 peer brokers to form a quorum and start copying the partition log for redundancy. When all members of a replication quorum are caught-up, and a fully synchronized replica set is in place and it is reported to the cluster as **In-Sync Replicaset**
+* When an **ISR** is achieved (i.e. same as replication factor) for each partition within a topic then it is considered to be in a **healthy state**
+* If the number of ISR fall behind, intervention is required. This therefore requires active monitoring!
+
+
+
 
 
 
