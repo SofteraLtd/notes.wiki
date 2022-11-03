@@ -76,10 +76,23 @@
 * bin/kafka-topics.sh --describe --topic <topic name> to see details, e.g.
   * **Leader: 0 Replicas: 1,0,2 Isr: 0,2** - denotes the quorum is unhealthy as Isr has lagged due to node 1 being down!
  
-
-
-
-
+# Producers
+* **bootstrap.servers** property passed at creation time. The Producer does not connect to all but the first available one and discovers the full membership state of the cluster i.e. partition owners, leaders etc 
+* Best practice to supply more than one broker in this property in case one's not available
+* **Key** and **Value** serializers are to encode / pass compressed messages for fast network / disk IOs. String serializer is most commonly used
+* Kafka API calls Message as **ProducerRecord** which is what Producers publish
+* ProducerRecord takes:
+  * topic-name
+  * value (msg payload)
+* Few optional props while producing a ProducerRecord: 
+  * key - used as a basis of determining the partitioning strategy to be used by Kafka. This should be set!
+  * partition - a specific partition within a topic to send the message 
+  * timestamp - Unix timestamp applied to the record
+* Producer distribution / partitioning strategies:
+  * direct - if partition field is populated in the producer record use that
+  * key - use key if it's provided
+  * round robin - otherwise use this!
+  * custom - used with the **key** strategy, allows a hook into providing own partitioning logic otherwise a 
 
 
 
