@@ -94,9 +94,23 @@
   * round robin - otherwise use this!
   * custom - used with the **key** strategy, allows a hook into providing own partitioning logic otherwise a 
 
-
-
-
+# Consumers
+* A single consumer can subscribe to any number of topics and partitions (no upper limit!)
+* Unsubscribe API call can unsubscribe from all topics
+* **subscribe()** will constantly poll all partitions within a topic
+* **assign()** is only to poll one or more specific partitions. 
+* Benefit of subscribe is the partition management is auto managed, consumer will poll any future partitions automatically!
+* If a single consumer needs complete control on what partitions to consume from, advanced use-case, assign is for this!
+* Consumers are long running apps, looking for new instances - like an infinite loop! **poll(timeout)**
+* The poll process is a single thread process i.e. Kafka consumer is single threaded for consuming from a single partition
+* The Consumer **Offset** is a bookmark / cursor. The **last committed offset** is the last record that consumer has confirmed to have processed in a partition.
+* Offsets are one per partition so for a single topic, a Consumer could be tracking multiple offsets one per partition! 
+* Consumer reads from the last committed offset and increments as it reads off the partition till it reaches **log-end offset** which is the last msg
+* The important offset config properties are: **enable.auto.commit** defaults to **true**; and **auto.commit.interval** defaults to 5000ms (**5 seconds**)
+* Kafka stores committed offsets in a special topic called **__consumer_offsets**. Describe on this will shows 50 partitions
+* The ConsumerCoordinator is the one that stores offsets!
+* **enable.auto.commit** false will provide client apps to have manual control to confirm when a msg is committed. **myConsumer.commitSync()** is to make a sync commit, used for higher consistency situations. Ideally its called after you have iterated and processed a batch of ConsumerRecords rather after every record since it's a blocking call.
+* **comitAsync()** is non-blocking but non-determenistic
 
 
 
