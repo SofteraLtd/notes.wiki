@@ -107,11 +107,24 @@
 * Offsets are one per partition so for a single topic, a Consumer could be tracking multiple offsets one per partition! 
 * Consumer reads from the last committed offset and increments as it reads off the partition till it reaches **log-end offset** which is the last msg
 * The important offset config properties are: **enable.auto.commit** defaults to **true**; and **auto.commit.interval** defaults to 5000ms (**5 seconds**)
+
+## Consumer Offsets
 * Kafka stores committed offsets in a special topic called **__consumer_offsets**. Describe on this will shows 50 partitions
 * The ConsumerCoordinator is the one that stores offsets!
 * **enable.auto.commit** false will provide client apps to have manual control to confirm when a msg is committed. **myConsumer.commitSync()** is to make a sync commit, used for higher consistency situations. Ideally its called after you have iterated and processed a batch of ConsumerRecords rather after every record since it's a blocking call.
-* **comitAsync()** is non-blocking but non-determenistic
+* **comitAsync()** is non-blocking but non-determenistic - not recommended as needs a callback to manage any issues / restorations afterwards!
+* For transactional, high consistency, the offset management can be manual, using Kafka APIs. This provides fine-grained control for achieving atmoicity and used with auto-commit set to false
 
+## Consumer Scaleout
+* The scale-out of consumers beyond a single consumer is using a **consumer group**
+* **group.id** property at the time of creating a consumer
+* allows sharing the message consumption and processing load
+* parallelism and throughput
+* redundancy of consumers (higher availability)
+* any new partition or failure of a consumer is auto handled with consumer rebalance
+* on a single partition still one active consumer (no competing consumers exist in Kafka) - Consumer-to-partition is strictly 1:1 ratio by design
+* In an over-provisioning scenario with more Consumers than partitions available, the additional consumers will sit idle!
+* New partition or a consumer failure (heartbeat) will trigger Rebalancing
 
 
 
