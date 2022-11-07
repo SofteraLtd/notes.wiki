@@ -1,3 +1,5 @@
+> #### Pub Sub messaging rethought as a distributed commit log!
+
 # Overview
 * Horizontally scalable
 * High throughput
@@ -46,9 +48,6 @@
 * **Message Retention Policy** determines the time/duration for how long a Kafka topic can retain messages. It's configurable in hours, the default is 168 i.e. 7 days. Passed that they will start truncating like a circular log!
 * All messages are retained whether they are consumed or not!
 * The Retention policy is defined on a per topic basis
-
-# Transaction Commit Log
-* Pub Sub messaging rethought as a distributed commit log!
 
 # Partition
 * A Topic is represented as one or more **physical log files** called **partitions**. Partition == Log
@@ -109,7 +108,7 @@
 * The important offset config properties are: **enable.auto.commit** defaults to **true**; and **auto.commit.interval** defaults to 5000ms (**5 seconds**)
 
 ## Consumer Offsets
-* Kafka stores committed offsets in a special topic called **__consumer_offsets**. Describe on this will shows 50 partitions
+* Kafka stores committed offsets in a special topic called **__consumer_offsets**.
 * The ConsumerCoordinator is the one that stores offsets!
 * **enable.auto.commit** false will provide client apps to have manual control to confirm when a msg is committed. **myConsumer.commitSync()** is to make a sync commit, used for higher consistency situations. Ideally its called after you have iterated and processed a batch of ConsumerRecords rather after every record since it's a blocking call.
 * **comitAsync()** is non-blocking but non-determenistic - not recommended as needs a callback to manage any issues / restorations afterwards!
@@ -126,5 +125,6 @@
 * In an over-provisioning scenario with more Consumers than partitions available, the additional consumers will sit idle!
 * New partition or a consumer failure (heartbeat) will trigger Rebalancing
 
-
+## Transactions
+* https://www.confluent.io/en-gb/blog/transactions-apache-kafka/
 
