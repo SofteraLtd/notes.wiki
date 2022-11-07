@@ -108,7 +108,7 @@
 * The important offset config properties are: **enable.auto.commit** defaults to **true**; and **auto.commit.interval** defaults to 5000ms (**5 seconds**)
 
 ## Consumer Offsets
-* Kafka stores committed offsets in a special topic called **__consumer_offsets**.
+* Kafka stores committed offsets in a special topic called **__consumer_offsets**.  A message is considered consumed only when its offset is committed to the offsets topic.
 * The ConsumerCoordinator is the one that stores offsets!
 * **enable.auto.commit** false will provide client apps to have manual control to confirm when a msg is committed. **myConsumer.commitSync()** is to make a sync commit, used for higher consistency situations. Ideally its called after you have iterated and processed a batch of ConsumerRecords rather after every record since it's a blocking call.
 * **comitAsync()** is non-blocking but non-determenistic - not recommended as needs a callback to manage any issues / restorations afterwards!
